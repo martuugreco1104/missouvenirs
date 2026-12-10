@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Souvenir | Pastelería Artesanal de Autor, Promos Torta + Cupcakes & Ramos Dulces</title>
+  <meta name="description" content="Pastelería artesanal de autor en Monte Castro: promos de torta + cupcakes a juego, tortas temáticas de fútbol (River, Boca, Vélez), personajes (Stitch, Hot Wheels), ceremonias y ramos de flores comestibles.">
+
+  <!-- Color Scheme Meta -->
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAF7F2">
+
+  <!-- Typography System: The Seasons (Display/Serif), Plus Jakarta Sans (UI/Sans) & Caveat (Handwritten Editorial Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/seasons" rel="stylesheet">
+  <link href="https://db.onlinewebfonts.com/c/9366bd460113d8bf675fd2bdfe1ce764?family=The+Seasons" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FAF7F2',
+              paper: '#FFFDF9',
+              sand: '#F3ECE4',
+              blush: '#F7DCE2',
+              blushLight: '#FDF2F4',
+              border: '#EFE7DD',
+              charcoal: '#231F1C',
+              warmBrown: '#4A3E39',
+              muted: '#7A6B63',
+              rose: '#D97D90',
+              deepRose: '#B25367',
+              kraft: '#D8C3AE',
+              gold: '#D4AF37'
+            }
+          },
+          fontFamily: {
+            serif: ['"The Seasons"', '"Seasons"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"The Seasons"', '"Seasons"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            script: ['"Caveat"', 'cursive'],
+          },
+          boxShadow: {
+            'card': '0 12px 32px rgba(74, 62, 57, 0.055), 0 2px 8px rgba(74, 62, 57, 0.03)',
+            'card-hover': '0 20px 44px rgba(74, 62, 57, 0.085), 0 4px 12px rgba(74, 62, 57, 0.04)',
+            'soft': '0 10px 30px rgba(178, 83, 103, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lenis (Smooth Scroll) -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* Webfont @font-face definition for The Seasons */
+    @font-face {
+      font-family: 'The Seasons';
+      src: url('https://db.onlinewebfonts.com/t/9366bd460113d8bf675fd2bdfe1ce764.woff2') format('woff2'),
+           url('https://db.onlinewebfonts.com/t/9366bd460113d8bf675fd2bdfe1ce764.woff') format('woff');
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'The Seasons';
+      src: url('https://db.onlinewebfonts.com/t/9366bd460113d8bf675fd2bdfe1ce764.woff2') format('woff2'),
+           url('https://db.onlinewebfonts.com/t/9366bd460113d8bf675fd2bdfe1ce764.woff') format('woff');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #FAF7F2;
+      color: #231F1C;
+      font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: #D97D90;
+      color: #ffffff;
+    }
+
+    /* Cotton Paper Artisanal Cards (Warm #FFFDF9 surface with soft organic shadows) */
+    .boutique-card {
+      background-color: #FFFDF9;
+      border: 1px solid #EFE7DD;
+      box-shadow: 0 12px 32px rgba(74, 62, 57, 0.055), 0 2px 8px rgba(74, 62, 57, 0.03);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.4s ease;
+    }
+
+    .boutique-card:hover {
+      transform: translateY(-3px);
+      border-color: #E6D8C8;
+      box-shadow: 0 20px 44px rgba(74, 62, 57, 0.085), 0 4px 12px rgba(74, 62, 57, 0.04);
+    }
+
+    /* Artisanal Paper Grain Overlay */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    /* Pure-CSS Seamless Culinary Marquee */
+    @keyframes culinaryMarquee {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: culinaryMarquee 42s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Tasting Menu Tabs */
+    .flavor-tab {
+      background-color: #FAF7F2;
+      border: 1px solid #EFE7DD;
+      color: #4A3E39;
+      transition: all 0.3s ease;
+    }
+
+    .flavor-tab:hover {
+      border-color: #D97D90;
+      color: #B25367;
+    }
+
+    .flavor-tab.active {
+      background-color: #B25367;
+      border-color: #B25367;
+      color: #FFFDF9;
+      box-shadow: 0 8px 20px rgba(178, 83, 103, 0.2);
+    }
+
+    /* Inputs & Selects */
+    .light-input {
+      background-color: #FAF7F2;
+      border: 1px solid #EFE7DD;
+      color: #231F1C;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .light-input:focus {
+      background-color: #FFFDF9;
+      border-color: #B25367;
+      box-shadow: 0 0 0 3px rgba(217, 125, 144, 0.18);
+      outline: none;
+    }
+
+    /* Filter Tabs */
+    .tab-btn {
+      background-color: #FFFDF9;
+      border: 1px solid #EFE7DD;
+      color: #4A3E39;
+      transition: all 0.22s ease-out;
+    }
+
+    .tab-btn:hover {
+      border-color: #D97D90;
+      color: #B25367;
+    }
+
+    .tab-btn.active {
+      background-color: #B25367;
+      color: #FFFDF9;
+      border-color: #B25367;
+      box-shadow: 0 6px 18px rgba(178, 83, 103, 0.22);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DDD0C2;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B25367;
+    }
+
+    /* Details summary marker reset */
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Accessibility - Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-cream min-h-screen text-brand-charcoal antialiased">
+  <!-- Textura sutil de papel artesanal (opacity 0.03, SVG noise inline) -->
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================= -->
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <!-- ========================================================================= -->
+  <aside aria-label="Anuncio especial" class="relative z-50 bg-brand-deepRose text-white text-xs py-2.5 px-4 text-center font-medium tracking-wide">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+      <span><strong>Cupos limitados por semana</strong> • Pedidos con anticipación • Envíos en CABA y GBA • Monte Castro</span>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- NAVBAR -->
+  <!-- ========================================================================= -->
+  <header id="main-header" class="sticky top-0 z-40 bg-white/95 border-b border-brand-border transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-brand-rose rounded-xl p-1">
+        <img src="logos/Logo%20PNG.png" alt="Mis Souvenir Logo" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+        <div class="hidden sm:block">
+          <span class="font-serif text-xl font-bold text-brand-charcoal block leading-none tracking-[0.02em]">Mis Souvenir</span>
+          <span class="text-[10px] text-brand-muted font-semibold tracking-[0.16em] uppercase mt-0.5 block">Pastelería de Autor</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-brand-warmBrown">
+        <a href="#categorias" class="hover:text-brand-deepRose transition-colors">Categorías</a>
+        <a href="#promos" class="text-brand-deepRose font-semibold hover:opacity-80 transition-opacity">Promos Torta + Cupcakes</a>
+        <a href="#catalogo" class="hover:text-brand-deepRose transition-colors">Catálogo</a>
+        <a href="#proceso" class="hover:text-brand-deepRose transition-colors">Cómo Pedir</a>
+        <a href="#resenas" class="hover:text-brand-deepRose transition-colors">Reseñas</a>
+        <a href="#preguntas" class="hover:text-brand-deepRose transition-colors">Preguntas</a>
+      </nav>
+
+      <!-- CTA Buttons & Social -->
+      <div class="flex items-center gap-3">
+        <a href="#configurador" class="inline-flex items-center gap-2 bg-brand-rose hover:bg-brand-deepRose text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-soft transition-all duration-200 active:scale-95">
+          <span>Cotizar por WhatsApp</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+          </svg>
+        </a>
+
+        <a href="https://www.instagram.com/mis.souvenir/" target="_blank" rel="noopener" class="p-2.5 rounded-full bg-brand-cream border border-brand-border hover:border-brand-rose hover:text-brand-deepRose text-brand-warmBrown transition-all duration-200" title="Instagram @mis.souvenir" aria-label="Visitar Instagram de Mis Souvenir">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- Mobile menu toggle -->
+        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-full bg-brand-cream border border-brand-border text-brand-charcoal" aria-label="Abrir Menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-brand-border bg-[#FFFDF9] px-6 py-6 space-y-3 shadow-card">
+      <a href="#categorias" class="block text-brand-warmBrown hover:text-brand-deepRose font-medium py-2">Explorar por Categoría</a>
+      <a href="#promos" class="block text-brand-deepRose font-semibold py-2">Promos Torta + Cupcakes</a>
+      <a href="#catalogo" class="block text-brand-warmBrown hover:text-brand-deepRose font-medium py-2">Catálogo Completo</a>
+      <a href="#sabores" class="block text-brand-warmBrown hover:text-brand-deepRose font-medium py-2">Sabores &amp; Rellenos</a>
+      <a href="#proceso" class="block text-brand-warmBrown hover:text-brand-deepRose font-medium py-2">Cómo Pedir</a>
+      <a href="#resenas" class="block text-brand-warmBrown hover:text-brand-deepRose font-medium py-2">Reseñas</a>
+      <a href="#preguntas" class="block text-brand-warmBrown hover:text-brand-deepRose font-medium py-2">Preguntas &amp; Envíos</a>
+      <a href="#configurador" class="block text-center w-full py-3 mt-2 rounded-full bg-brand-rose hover:bg-brand-deepRose text-white font-semibold">Cotizar por WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- HERO BANNER FULL-BLEED RESPONSIVE (DESKTOP 21/9 + MOBILE 4/5) -->
+  <!-- ========================================================================= -->
+  <section class="relative w-full overflow-hidden bg-[#FAF7F2] aspect-[4/5] min-h-[650px] flex items-start md:aspect-[21/9] md:min-h-[550px] md:max-h-[730px] md:items-center">
+    
+    <!-- Full-Bleed Responsive Background Banners -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <!-- Desktop Horizontal Banner (21/9) -->
+      <img src="hero%20desktop.jpeg" alt="Torta artesanal vintage con flores celestes, cupcakes y macarons de Mis Souvenir" class="hidden md:block w-full h-full object-cover object-right hero-bg-img">
+      <!-- Mobile Vertical Banner (4/5) -->
+      <img src="hero%20mobile.jpeg" alt="Torta artesanal vintage con flores celestes, cupcakes y macarons de Mis Souvenir" class="block md:hidden w-full h-full object-cover object-bottom hero-bg-img">
+
+      <!-- Smooth Left Edge Cream Blend (Desktop only: first 42% so cake, cupcakes and macarons stay crisp and luminous) -->
+      <div class="hidden md:block absolute inset-y-0 left-0 w-[42%] bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/85 to-transparent"></div>
+
+      <!-- Subtle Mobile Top Cream Gradient so text pops cleanly while leaving bottom cake untouched -->
+      <div class="md:hidden absolute inset-x-0 top-0 h-[48%] bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/80 to-transparent"></div>
+    </div>
+
+    <!-- Hero Content Container -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-10 pb-8 md:py-14">
+      <div class="max-w-[360px] sm:max-w-md md:max-w-xl mx-auto md:mx-0 text-center md:text-left hero-copy">
+
+        <!-- Eyebrow en una sola línea -->
+        <p class="text-[11px] md:text-xs tracking-[0.16em] font-bold text-[#B25367] uppercase mb-3 md:mb-4">
+          ✨ PASTELERÍA ARTESANAL • MONTE CASTRO, CABA
+        </p>
+
+        <!-- H1 Title Case editorial con The Seasons (2-3 líneas máx) -->
+        <h1 class="text-[2.15rem] sm:text-4xl lg:text-[3.6rem] font-serif font-bold text-[#231F1C] leading-[1.06] tracking-[0.01em] mb-3.5 md:mb-4">
+          Endulzamos tus fiestas
+          <span class="italic font-bold text-[#B25367] block mt-1 text-[1.75rem] sm:text-3xl lg:text-[3.1rem]">con tortas &amp; combos souvenir</span>
+        </h1>
+
+        <!-- Párrafo corto (1 línea en desktop) -->
+        <p class="text-xs sm:text-sm md:text-[15px] text-[#4A3E39] max-w-[320px] sm:max-w-md md:max-w-lg mx-auto md:mx-0 leading-relaxed font-normal mb-5 md:mb-7">
+          Tortas personalizadas, combos con cupcakes y ramos hechos a mano con amor.
+        </p>
+
+        <!-- 2 Botones píldora -->
+        <div class="flex flex-row items-center justify-center md:justify-start gap-2.5 sm:gap-3.5 mb-4 md:mb-5">
+          <a href="#catalogo" class="inline-flex items-center justify-center gap-1.5 bg-[#D97D90] hover:bg-[#B25367] text-white text-xs sm:text-sm font-semibold px-5 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-md transition-all duration-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap">
+            <span>Explorar Catálogo →</span>
+          </a>
+          <a href="#configurador" class="inline-flex items-center justify-center bg-[#FFFDF9]/95 hover:bg-[#FFFDF9] text-[#231F1C] hover:text-[#B25367] text-xs sm:text-sm font-semibold px-5 sm:px-7 py-3 sm:py-3.5 rounded-full border border-[#D8C3AE] hover:border-[#B25367] transition-all duration-300 active:scale-95 whitespace-nowrap">
+            <span>Cotizar mi Fiesta</span>
+          </a>
+        </div>
+
+        <!-- Micro-prueba + Anotación manuscrita editorial -->
+        <div class="flex flex-col md:flex-row md:items-center gap-1.5 md:gap-5">
+          <p class="text-[11px] sm:text-xs text-[#7A6B63] font-medium tracking-wide">
+            <span class="md:hidden">✓ Horneo del día &nbsp;•&nbsp; Envíos en CABA y GBA</span>
+            <span class="hidden md:inline">✓ Horneo del día &nbsp;•&nbsp; Envíos en CABA y GBA &nbsp;•&nbsp; Reserva previa</span>
+          </p>
+          <span class="hidden lg:inline-block font-script text-xl text-[#B25367] -rotate-2 select-none">
+            hecho a manga, detalle por detalle ♡
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Anotación manuscrita flotante junto a la torta (Desktop) -->
+    <div class="hidden xl:block absolute bottom-10 right-10 z-10 pointer-events-none select-none">
+      <p class="font-script text-2xl text-[#B25367] -rotate-2 bg-[#FFFDF9]/80 px-3.5 py-1 rounded-full border border-[#EFE7DD] shadow-sm">
+        horneado con calma y mucho amor ♡
+      </p>
+    </div>
+
+    <!-- Divisor Ondulado Crema/Merengue (Hero → Cinta de Ingredientes #F3ECE4) -->
+    <div class="absolute bottom-0 inset-x-0 z-10 leading-none pointer-events-none" aria-hidden="true">
+      <svg class="w-full h-5 sm:h-7 md:h-9 block" viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,28 C240,56 480,0 720,26 C960,52 1200,8 1440,30 L1440,54 L0,54 Z" fill="#F3ECE4"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- CINTA TIPOGRÁFICA CONTINUA DE INGREDIENTES & OFICIO (MARQUEE CULINARIO) -->
+  <!-- ========================================================================= -->
+  <section aria-label="Ingredientes y oficio pastelero" class="bg-[#F3ECE4] border-b border-[#E7DDD1] py-3.5 sm:py-4 overflow-hidden marquee-wrapper select-none">
+    <div class="marquee-track font-serif italic text-lg sm:text-xl text-[#4A3E39] tracking-[0.02em]">
+      <!-- Track Copy 1 -->
+      <div class="flex shrink-0 items-center">
+        <span class="px-5 sm:px-7">Vainilla natural</span>
+        <span class="text-[#B25367] text-sm" aria-hidden="true">✦</span>
+        <span class="px-5 sm:px-7">Dulce de leche repostero</span>
+        <span class="text-[#B25367] text-sm" aria-hidden="true">✦</span>
+        <span class="px-5 sm:px-7">Ganache semiamargo</span>
+        <span class="text-[#B25367] text-sm" aria-hidden="true">✦</span>
+        <span class="px-5 sm:px-7">Rosetones a manga</span>
+        <span class="text-[#B25367] text-sm" aria-hidden="true">✦</span>
+        <span class="px-5 sm:px-7">Frutos rojos caseros</span>
+        <span class="text-[#B25367] text-sm" aria-hidden="true">✦</span>
+        <span class="px-5 sm:px-7">Horneo del día</span>
+        <span class="text-[#B25367] text-sm" aria-hidden="true">✦</span>
+      </div>
+      <!-- Track Copy 2 (Seamless Loop) -->
+      <div class="flex shrink-0 items-center" aria-hidden="true">
+        <span class="px-5 sm:px-7">Vainilla natural</span>
+        <span class="text-[#B25367] text-sm">✦</span>
+        <span class="px-5 sm:px-7">Dulce de leche repostero</span>
+        <span class="text-[#B25367] text-sm">✦</span>
+        <span class="px-5 sm:px-7">Ganache semiamargo</span>
+        <span class="text-[#B25367] text-sm">✦</span>
+        <span class="px-5 sm:px-7">Rosetones a manga</span>
+        <span class="text-[#B25367] text-sm">✦</span>
+        <span class="px-5 sm:px-7">Frutos rojos caseros</span>
+        <span class="text-[#B25367] text-sm">✦</span>
+        <span class="px-5 sm:px-7">Horneo del día</span>
+        <span class="text-[#B25367] text-sm">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- FRANJA DE CONFIANZA (4 PILARES MINIMALISTAS EN PAPEL ALGODÓN) -->
+  <!-- ========================================================================= -->
+  <section id="proceso" class="bg-[#FFFDF9] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7 trust-strip">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+        
+        <!-- Pilar 1 -->
+        <div class="flex items-center justify-center lg:justify-start gap-3">
+          <div class="shrink-0 w-9 h-9 rounded-full bg-[#FDF2F4] flex items-center justify-center text-[#B25367]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 9.75v3.75m-6-3.75v3.75m12-2.25v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 17.25v-6m18 0a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 11.25"/>
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-brand-charcoal">Horneo del día</span>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="flex items-center justify-center lg:justify-start gap-3">
+          <div class="shrink-0 w-9 h-9 rounded-full bg-[#FDF2F4] flex items-center justify-center text-[#B25367]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-brand-charcoal">Rellenos abundantes</span>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="flex items-center justify-center lg:justify-start gap-3">
+          <div class="shrink-0 w-9 h-9 rounded-full bg-[#FDF2F4] flex items-center justify-center text-[#B25367]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/>
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-brand-charcoal">Modelado a mano</span>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="flex items-center justify-center lg:justify-start gap-3">
+          <div class="shrink-0 w-9 h-9 rounded-full bg-[#FDF2F4] flex items-center justify-center text-[#B25367]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 1 0 9.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1 1 14.625 7.5H12m0 0V21m-8.625-9.75h18c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-18c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/>
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-brand-charcoal">Listo para regalar</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Divisor Ondulado (#FFFDF9 → #FAF7F2) -->
+    <div class="w-full overflow-hidden leading-none" aria-hidden="true">
+      <svg class="w-full h-6 sm:h-8 block" viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,12 C320,48 640,0 960,28 C1180,46 1320,22 1440,14 L1440,48 L0,48 Z" fill="#FAF7F2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- NAVEGACIÓN VISUAL POR CATEGORÍAS CIRCULARES -->
+  <!-- ========================================================================= -->
+  <section id="categorias" aria-label="Explorá por categoría" class="pt-12 pb-14 lg:pt-16 lg:pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 section-header">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-deepRose">Elegí tu Ocasión</span>
+        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-brand-charcoal mt-1">
+          Explorá por <span class="italic text-brand-deepRose">Categoría</span>
+        </h2>
+      </div>
+      <button onclick="navigateToCategory('todos')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deepRose hover:opacity-80 transition-opacity self-start sm:self-auto">
+        <span>Ver todo el catálogo</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 categories-grid">
+      
+      <!-- 1. Promos Torta + Cupcakes -->
+      <button onclick="navigateToCategory('promos')" class="group flex flex-col items-center text-center focus:outline-none">
+        <img src="futbol%20tortas/velez.jpeg" alt="Promos Torta + Cupcakes" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-card border-4 border-[#FFFDF9] transition-all duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+        <span class="mt-4 font-serif font-bold text-base md:text-lg text-brand-charcoal group-hover:text-brand-deepRose transition-colors leading-snug">Promos Torta + Cupcakes</span>
+      </button>
+
+      <!-- 2. Tortas de Fútbol -->
+      <button onclick="navigateToCategory('futbol')" class="group flex flex-col items-center text-center focus:outline-none">
+        <img src="futbol%20tortas/river.jpeg" alt="Tortas de Fútbol" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-card border-4 border-[#FFFDF9] transition-all duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+        <span class="mt-4 font-serif font-bold text-base md:text-lg text-brand-charcoal group-hover:text-brand-deepRose transition-colors leading-snug">Tortas de Fútbol</span>
+      </button>
+
+      <!-- 3. Personajes & Niños -->
+      <button onclick="navigateToCategory('personajes')" class="group flex flex-col items-center text-center focus:outline-none">
+        <img src="tortas%20personajes/stitch.jpeg" alt="Personajes y Niños" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-card border-4 border-[#FFFDF9] transition-all duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+        <span class="mt-4 font-serif font-bold text-base md:text-lg text-brand-charcoal group-hover:text-brand-deepRose transition-colors leading-snug">Personajes &amp; Niños</span>
+      </button>
+
+      <!-- 4. Comunión & Bautismo -->
+      <button onclick="navigateToCategory('comunion')" class="group flex flex-col items-center text-center focus:outline-none">
+        <img src="comunion/comunion+.jpeg" alt="Comunión y Bautismo" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-card border-4 border-[#FFFDF9] transition-all duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+        <span class="mt-4 font-serif font-bold text-base md:text-lg text-brand-charcoal group-hover:text-brand-deepRose transition-colors leading-snug">Comunión &amp; Bautismo</span>
+      </button>
+
+      <!-- 5. Ramos Comestibles -->
+      <button onclick="navigateToCategory('ramos')" class="group flex flex-col items-center text-center focus:outline-none col-span-2 sm:col-span-1">
+        <img src="ramos/ramo%201.png" alt="Ramos Comestibles" class="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-card border-4 border-[#FFFDF9] bg-[#FFFDF9] transition-all duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+        <span class="mt-4 font-serif font-bold text-base md:text-lg text-brand-charcoal group-hover:text-brand-deepRose transition-colors leading-snug">Ramos Comestibles</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- Divisor Ondulado Crema/Merengue (Categorías #FAF7F2 → Promos #FFFDF9) -->
+  <div class="w-full overflow-hidden leading-none bg-[#FAF7F2]" aria-hidden="true">
+    <svg class="w-full h-7 sm:h-10 block" viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,34 C260,0 560,54 880,22 C1140,-2 1320,32 1440,24 L1440,54 L0,54 Z" fill="#FFFDF9"/>
+    </svg>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SECCIÓN ESTRELLA: PROMOS ESPECIALES (2 COLUMNAS EDITORIALES) -->
+  <!-- ========================================================================= -->
+  <section id="promos" class="bg-[#FFFDF9] py-12 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-2xl mx-auto mb-12 space-y-2.5 section-header">
+      <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-deepRose">Lo Más Elegido para Fiestas</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-charcoal tracking-[0.01em]">
+        Promos Especiales: <span class="italic text-brand-deepRose">Torta + Cupcakes</span>
+      </h2>
+      <p class="font-script text-xl sm:text-2xl text-[#B25367] -rotate-2 inline-block pt-1">
+        recuerdos dulces listos para la mesa y para regalar ♡
+      </p>
+    </div>
+
+    <!-- Grid Editorial de 2 Columnas (#F7DCE2 y #F3ECE4) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 promos-grid">
+      
+      <!-- COLUMNA 1: COMBOS CUMPLE & FÚTBOL (#F7DCE2) -->
+      <div class="group bg-[#F7DCE2] rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-hidden transition-transform duration-500 hover:-translate-y-1">
+        <div class="editorial-photo relative aspect-[4/4.3] w-full rounded-2xl overflow-hidden bg-[#FFFDF9] shadow-card">
+          <img src="futbol%20tortas/velez.jpeg" alt="Combos Cumple y Fútbol con Torta y Cupcakes Souvenir" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+        </div>
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#B25367]">Torta + Cupcakes a Juego</span>
+            <span class="font-script text-lg sm:text-xl text-[#B25367] -rotate-2">listos en bolsita cristal para regalar ♡</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-serif font-bold text-brand-charcoal leading-tight">
+            Combos Cumple &amp; Fútbol
+          </h3>
+          <p class="text-sm text-brand-warmBrown/90 leading-relaxed line-clamp-2">
+            Resolvé torta principal y souvenir en un solo pedido: torta de tu club o personaje + cupcakes en bolsita cristal con cinta de raso, listos para entregar.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="quoteSpecificProduct('Promo Torta de Fútbol + Cupcakes Souvenir')" class="inline-flex items-center justify-center gap-2 bg-[#D97D90] hover:bg-[#B25367] text-white text-sm font-semibold px-7 py-3 rounded-full shadow-sm transition-colors duration-300 active:scale-95">
+              <span>Cotizar Combo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+              </svg>
+            </button>
+            <span class="text-xs font-medium text-brand-warmBrown/80">Ideal para 15 a 30 invitados</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA 2: MESAS DULCES & CEREMONIAS (#F3ECE4) -->
+      <div class="group bg-[#F3ECE4] rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6 overflow-hidden transition-transform duration-500 hover:-translate-y-1">
+        <div class="editorial-photo relative aspect-[4/4.3] w-full rounded-2xl overflow-hidden bg-[#FFFDF9] shadow-card">
+          <img src="comunion/comunion+.jpeg" alt="Mesas Dulces y Ceremonias de Comunión y Bautismo" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+        </div>
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#B25367]">Comunión, Bautismo &amp; 15 Años</span>
+            <span class="font-script text-lg sm:text-xl text-[#B25367] -rotate-2">cada detalle a juego con tu celebración</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-serif font-bold text-brand-charcoal leading-tight">
+            Mesas Dulces &amp; Ceremonias
+          </h3>
+          <p class="text-sm text-brand-warmBrown/90 leading-relaxed line-clamp-2">
+            Mesa coordinada con torta central, cupcakes con cruces o perlas, mini donas y galletitas souvenir selladas individualmente para cada invitado.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="quoteSpecificProduct('Promo Comunión / Bautismo (Torta + Cupcakes + Cookies)')" class="inline-flex items-center justify-center gap-2 bg-[#D97D90] hover:bg-[#B25367] text-white text-sm font-semibold px-7 py-3 rounded-full shadow-sm transition-colors duration-300 active:scale-95">
+              <span>Cotizar Mesa Dulce</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+              </svg>
+            </button>
+            <span class="text-xs font-medium text-brand-warmBrown/80">Armado integral a medida</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    </div>
+  </section>
+
+  <!-- Divisor Ondulado Crema/Merengue (Promos #FFFDF9 → Catálogo #FAF7F2) -->
+  <div class="w-full overflow-hidden leading-none bg-[#FFFDF9]" aria-hidden="true">
+    <svg class="w-full h-7 sm:h-10 block" viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,18 C340,56 720,0 1080,32 C1260,48 1380,26 1440,18 L1440,54 L0,54 Z" fill="#FAF7F2"/>
+    </svg>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CATÁLOGO FILTRABLE DE CREACIONES REALES -->
+  <!-- ========================================================================= -->
+  <section id="catalogo" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-2xl mx-auto mb-8 space-y-3 section-header">
+      <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-deepRose">Pedidos Entregados</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-charcoal tracking-[0.01em]">
+        Galería de <span class="italic text-brand-deepRose">Creaciones Reales</span>
+      </h2>
+      <p class="text-sm sm:text-base text-brand-warmBrown/80">
+        Fotos 100% reales de nuestros pedidos entregados. Filtrá por categoría y cotizá el diseño que te guste al instante.
+      </p>
+    </div>
+
+    <!-- Micro-guía Editorial de Porciones y Anticipación (1 línea, sin ruido administrativo) -->
+    <div class="max-w-4xl mx-auto mb-9 bg-[#FFFDF9] border border-[#EFE7DD] rounded-2xl sm:rounded-full px-5 py-3 shadow-card">
+      <div class="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-5 text-xs text-brand-warmBrown text-center">
+        <span class="font-semibold text-[#B25367] uppercase tracking-wider text-[11px] shrink-0">Guía de Porciones</span>
+        <span class="leading-relaxed">
+          <strong class="text-brand-charcoal">1,5–2 kg</strong> (10–15 pers.) &nbsp;·&nbsp;
+          <strong class="text-brand-charcoal">2,5–3 kg</strong> (15–25 pers.) &nbsp;·&nbsp;
+          <strong class="text-brand-charcoal">2 pisos</strong> (30+ pers.)
+        </span>
+        <span class="hidden md:inline text-[#D8C3AE]">|</span>
+        <span class="text-brand-muted">
+          Reserva: <strong class="text-brand-charcoal font-semibold">48 hs</strong> ramos · <strong class="text-brand-charcoal font-semibold">7 días</strong> tortas · <strong class="text-brand-charcoal font-semibold">15 días</strong> ceremonias
+        </span>
+      </div>
+    </div>
+
+    <!-- Filtros por pestañas limpias -->
+    <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+      <button onclick="filterCategory('todos')" id="tab-todos" class="tab-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+        Ver Todo
+      </button>
+      <button onclick="filterCategory('promos')" id="tab-promos" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+        Promos Torta + Cupcakes
+      </button>
+      <button onclick="filterCategory('futbol')" id="tab-futbol" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+        Tortas de Fútbol
+      </button>
+      <button onclick="filterCategory('personajes')" id="tab-personajes" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+        Personajes &amp; Niños
+      </button>
+      <button onclick="filterCategory('comunion')" id="tab-comunion" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+        Comunión &amp; Baby Shower
+      </button>
+      <button onclick="filterCategory('ramos')" id="tab-ramos" class="tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+        Ramos de Cupcakes
+      </button>
+    </div>
+
+    <!-- GRID GENERAL DE TARJETAS BLANCAS LIVIANAS -->
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      
+      <!-- ================= FOTO REAL: VÉLEZ SARSFIELD + SOUVENIR ================= -->
+      <div class="cat-item cat-promos cat-futbol boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="futbol%20tortas/velez.jpeg" alt="Torta Vélez Sarsfield con Cupcake Souvenir" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Vélez Sarsfield</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Torta Vélez + Cupcake Souvenir</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Degradé celeste y blanco, escudo CAVS y cupcake en bolsita cristal.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Torta + 12/24 cupcakes</span>
+          <button onclick="quoteSpecificProduct('Promo Torta de Vélez Sarsfield + Cupcakes Souvenir')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: HOT WHEELS ================= -->
+      <div class="cat-item cat-promos cat-personajes boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="tortas%20personajes/hotweels.jpeg" alt="Mesa Dulce Hot Wheels con Torta Cupcakes y Cookies" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Hot Wheels • Candy Bar</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Combo Hot Wheels a Todo Motor</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Torta temática con cupcakes de crema, toppers de autos y cookies.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Torta + 12/24 cupcakes</span>
+          <button onclick="quoteSpecificProduct('Combo Hot Wheels Torta + Cupcakes')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: COMUNIÓN BENJA (MESA COMPLETA) ================= -->
+      <div class="cat-item cat-promos cat-comunion boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="comunion/comunion+.jpeg" alt="Mesa Dulce Comunión Benja" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Primera Comunión</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Mesa Dulce Integral Comunión</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Torta con cruz dorada, cupcakes, mini donas y cookies selladas.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Mesa dulce · 20–40 pers.</span>
+          <button onclick="quoteSpecificProduct('Mesa Dulce Completa Comunión Benja')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: RIVER PLATE ================= -->
+      <div class="cat-item cat-futbol boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="futbol%20tortas/river.jpeg" alt="Torta River Plate Feliz Cumple" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">River Plate</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Torta River Plate</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Crema blanca con rosetones rojos, escudo CARP y camisetas.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Desde 1,5 kg · 10–15 pers.</span>
+          <button onclick="quoteSpecificProduct('Torta de River Plate')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: BOCA JUNIORS ================= -->
+      <div class="cat-item cat-futbol boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="futbol%20tortas/boca.jpeg" alt="Torta Boca Juniors Drip con Oreos" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Boca Juniors</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Torta Boca Juniors Drip &amp; Oreos</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Drip cake azul, escudo CABJ, rosetones amarillos y corona de Oreos.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Desde 1,5 kg · 10–15 pers.</span>
+          <button onclick="quoteSpecificProduct('Torta de Boca Juniors con Oreos')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: ESTUDIANTES DE LA PLATA ================= -->
+      <div class="cat-item cat-futbol boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="futbol%20tortas/edlp.jpeg" alt="Torta Estudiantes de La Plata Egresado" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Estudiantes LP</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Torta Estudiantes de La Plata</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Escudo EDLP, terminación en crema roja y detalles modelados a mano.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Desde 1,5 kg · 10–15 pers.</span>
+          <button onclick="quoteSpecificProduct('Torta de Estudiantes de La Plata')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: STITCH (MORA) ================= -->
+      <div class="cat-item cat-personajes boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="tortas%20personajes/stitch.jpeg" alt="Torta Stitch para Mora" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Lilo &amp; Stitch</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Torta Temática Stitch</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Rosetones en turquesa pastel, perlas comestibles y nombre en relieve.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Desde 1,5 kg · 10–15 pers.</span>
+          <button onclick="quoteSpecificProduct('Torta Temática de Stitch')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: BABY SHOWER OSITO ================= -->
+      <div class="cat-item cat-comunion boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="babyshower/Gemini_Generated_Image_18y1ik18y1ik18y1.jpeg" alt="Torta Baby Shower Osito Eliseo" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Baby Shower</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Torta Baby Shower Osito 3D</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Crema durazno pastel con osito modelado en pasta de azúcar y esferas.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Modelado 3D · 15–25 pers.</span>
+          <button onclick="quoteSpecificProduct('Torta Baby Shower con Osito 3D')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: COMUNIÓN ELEGANTE ROSA ================= -->
+      <div class="cat-item cat-comunion boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4">
+            <img src="comunion/comunion%202.jpeg" alt="Torta Comunión con Rosario en Perlas" class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Comunión</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Torta Comunión Rosario de Perlas</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              Corona de rosetones rosa, merenguitos y rosario en perlas plateadas.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-sans font-bold text-brand-charcoal">Desde 2 kg · 15–20 pers.</span>
+          <button onclick="quoteSpecificProduct('Torta Comunión Rosa con Rosario en Perlas')" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: RAMO GIRASOLES ================= -->
+      <div class="cat-item cat-ramos boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <!-- Switcher Ramo vs Caja -->
+          <div class="flex items-center justify-between mb-3.5 bg-brand-cream p-1 rounded-full border border-[#EFE7DD] text-xs font-semibold">
+            <button id="btn-p1-ramo" onclick="toggleView(1, 'ramo')" class="flex-1 py-1.5 px-3 rounded-full bg-[#FFFDF9] shadow-sm text-[#B25367] transition-all font-bold text-[11px]">
+              Ramo Envuelto
+            </button>
+            <button id="btn-p1-caja" onclick="toggleView(1, 'caja')" class="flex-1 py-1.5 px-3 rounded-full text-brand-warmBrown hover:text-[#B25367] transition-all text-[11px]">
+              Caja Kraft
+            </button>
+          </div>
+
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4 flex items-center justify-center p-3">
+            <img id="img-p1" src="ramos/ramo%201.png" alt="Ramo de Cupcakes Girasoles con Oreo" class="max-h-full max-w-full object-contain transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+            <span id="badge-p1" class="sr-only">Formato Bouquet</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Ramo • 7 Flores</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Ramo Girasoles con Oreo</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              7 cupcakes con centro de Oreo y pétalos dorados en ramo o caja kraft.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-[11px] text-brand-muted leading-none mb-1">7 flores · Listo en 48 hs</span>
+            <span class="text-lg font-sans font-extrabold text-[#B25367] tracking-tight">$19.500 <span class="text-xs font-medium text-brand-muted">ARS</span></span>
+          </div>
+          <button onclick="selectProductForConfig('Girasoles Sunshine', 19500)" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: RAMO MARGARITAS ================= -->
+      <div class="cat-item cat-ramos boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-3.5 bg-brand-cream p-1 rounded-full border border-[#EFE7DD] text-xs font-semibold">
+            <button id="btn-p2-ramo" onclick="toggleView(2, 'ramo')" class="flex-1 py-1.5 px-3 rounded-full bg-[#FFFDF9] shadow-sm text-[#B25367] transition-all font-bold text-[11px]">
+              Ramo Envuelto
+            </button>
+            <button id="btn-p2-caja" onclick="toggleView(2, 'caja')" class="flex-1 py-1.5 px-3 rounded-full text-brand-warmBrown hover:text-[#B25367] transition-all text-[11px]">
+              Caja Kraft
+            </button>
+          </div>
+
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4 flex items-center justify-center p-3">
+            <img id="img-p2" src="ramos/ramo2.png" alt="Ramo Margaritas" class="max-h-full max-w-full object-contain transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+            <span id="badge-p2" class="sr-only">Formato Bouquet</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Ramo • 7 Flores</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Margaritas Silvestres</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              7 cupcakes con margaritas blancas a manga y envoltorio floral celeste.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-[11px] text-brand-muted leading-none mb-1">7 flores · Listo en 48 hs</span>
+            <span class="text-lg font-sans font-extrabold text-[#B25367] tracking-tight">$18.500 <span class="text-xs font-medium text-brand-muted">ARS</span></span>
+          </div>
+          <button onclick="selectProductForConfig('Margaritas Silvestres', 18500)" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= FOTO REAL: RAMO ROSAS (MISMO PESO VISUAL NEUTRO) ================= -->
+      <div class="cat-item cat-ramos boutique-card rounded-3xl p-5 flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-3.5 bg-brand-cream p-1 rounded-full border border-[#EFE7DD] text-xs font-semibold">
+            <button id="btn-p3-ramo" onclick="toggleView(3, 'ramo')" class="flex-1 py-1.5 px-3 rounded-full bg-[#FFFDF9] shadow-sm text-[#B25367] transition-all font-bold text-[11px]">
+              Ramo Envuelto
+            </button>
+            <button id="btn-p3-caja" onclick="toggleView(3, 'caja')" class="flex-1 py-1.5 px-3 rounded-full text-brand-warmBrown hover:text-[#B25367] transition-all text-[11px]">
+              Caja Kraft
+            </button>
+          </div>
+
+          <div class="editorial-photo relative aspect-[4/4.6] rounded-2xl overflow-hidden bg-brand-cream mb-4 flex items-center justify-center p-3">
+            <img id="img-p3" src="ramos/ramo3.png" alt="Ramo Rosas Romance" class="max-h-full max-w-full object-contain transition-all duration-700 ease-out group-hover:scale-[1.02] group-hover:brightness-[1.03]">
+            <span id="badge-p3" class="sr-only">Formato Bouquet</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#B25367]">Ramo • 7 Flores</span>
+            <h3 class="text-xl font-serif font-bold text-brand-charcoal tracking-[0.01em] group-hover:text-[#B25367] transition-colors">Rosas Romance &amp; Dedicatoria</h3>
+            <p class="text-xs sm:text-sm text-brand-muted truncate">
+              7 rosas aterciopeladas a manga con opción de dedicatoria comestible.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 mt-4 border-t border-[#EFE7DD] flex items-center justify-between gap-3">
+          <div>
+            <span class="block text-[11px] text-brand-muted leading-none mb-1">7 flores · Listo en 48 hs</span>
+            <span class="text-lg font-sans font-extrabold text-[#B25367] tracking-tight">$20.000 <span class="text-xs font-medium text-brand-muted">ARS</span></span>
+          </div>
+          <button onclick="selectProductForConfig('Rosas Romance con Dedicatoria', 20000)" class="bg-[#D97D90] hover:bg-[#B25367] text-white text-xs font-semibold px-5 py-2 rounded-full transition-colors duration-200 active:scale-95 whitespace-nowrap">
+            Cotizar
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Divisor Ondulado Crema/Merengue (Catálogo #FAF7F2 → Reseñas #F3ECE4) -->
+  <div class="w-full overflow-hidden leading-none bg-[#FAF7F2]" aria-hidden="true">
+    <svg class="w-full h-7 sm:h-10 block" viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,32 C300,2 620,54 960,20 C1180,-2 1340,26 1440,30 L1440,54 L0,54 Z" fill="#F3ECE4"/>
+    </svg>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- PRUEBA SOCIAL: RESEÑAS DE CLIENTAS -->
+  <!-- ========================================================================= -->
+  <section id="resenas" class="py-14 lg:py-22 bg-[#F3ECE4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3 section-header">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-deepRose">Experiencias Reales</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-charcoal">
+          Lo que dicen <span class="italic text-brand-deepRose">nuestras clientas</span>
+        </h2>
+        <p class="text-sm sm:text-base text-brand-warmBrown/80">
+          Cada pedido se hornea y entrega con puntualidad para que tu celebración sea inolvidable.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 reviews-grid">
+        
+        <!-- Reseña 1 -->
+        <article class="boutique-card rounded-3xl p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-[#E5A93C]" aria-label="5 de 5 estrellas">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-sm text-brand-warmBrown leading-relaxed">
+              "Pedimos la promo de torta de Vélez con cupcakes souvenir en bolsitas y fue un éxito total. El bizcocho súper húmedo, muchísimo dulce de leche y llegó impecable a horario."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-brand-border flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-brand-blush text-brand-deepRose font-bold text-xs flex items-center justify-center">LM</div>
+            <div>
+              <p class="text-sm font-bold text-brand-charcoal leading-none">Lucía M.</p>
+              <p class="text-xs text-brand-muted mt-1">Promo Fútbol • Monte Castro</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Reseña 2 -->
+        <article class="boutique-card rounded-3xl p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-[#E5A93C]" aria-label="5 de 5 estrellas">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-sm text-brand-warmBrown leading-relaxed">
+              "Encargamos la mesa completa de Comunión con torta, cupcakes con cruz y galletitas. Todo quedó soñado en las fotos y nuestros invitados nos preguntaron dónde lo compramos."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-brand-border flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-brand-sand text-brand-charcoal font-bold text-xs flex items-center justify-center">CG</div>
+            <div>
+              <p class="text-sm font-bold text-brand-charcoal leading-none">Carolina G.</p>
+              <p class="text-xs text-brand-muted mt-1">Mesa de Comunión • Villa Devoto</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Reseña 3 -->
+        <article class="boutique-card rounded-3xl p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center gap-1 text-[#E5A93C]" aria-label="5 de 5 estrellas">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-sm text-brand-warmBrown leading-relaxed">
+              "La torta de Stitch para el cumple de mi hija superó lo que imaginábamos. Súper prolija, rica y puntualidad absoluta con el envío en CABA. ¡Volveremos a pedir!"
+            </p>
+          </div>
+          <div class="pt-4 border-t border-brand-border flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-brand-blush text-brand-deepRose font-bold text-xs flex items-center justify-center">FR</div>
+            <div>
+              <p class="text-sm font-bold text-brand-charcoal leading-none">Florencia R.</p>
+              <p class="text-xs text-brand-muted mt-1">Torta Temática • Caballito</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Divisor Ondulado Crema/Merengue (Reseñas #F3ECE4 → Sabores #FFFDF9) -->
+  <div class="w-full overflow-hidden leading-none bg-[#F3ECE4]" aria-hidden="true">
+    <svg class="w-full h-7 sm:h-10 block" viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,18 C280,54 640,4 1000,34 C1220,50 1350,24 1440,16 L1440,54 L0,54 Z" fill="#FFFDF9"/>
+    </svg>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SECCIÓN SENSORIAL: "EL SECRETO ESTÁ ADENTRO" (HISTORIA + SABORES) -->
+  <!-- ========================================================================= -->
+  <section id="sabores" class="bg-[#FFFDF9] py-16 lg:py-24 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Micro-Historia Editorial de Autor (Página de Recetario) -->
+      <div class="max-w-3xl mx-auto text-center mb-14 pb-12 border-b border-[#EFE7DD] space-y-4 section-header">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#B25367]">Oficio Pastelero • Monte Castro</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-serif font-bold text-brand-charcoal leading-snug">
+          De nuestra cocina en Monte Castro <span class="italic text-[#B25367]">a tu mesa de festejo</span>
+        </h2>
+        <p class="text-sm sm:text-base text-brand-warmBrown/85 leading-relaxed max-w-2xl mx-auto">
+          Creemos que una torta de celebración tiene que emocionar al verla y enamorar al primer bocado. Por eso trabajamos con cupos semanales acotados, horneando cada bizcocho sobre pedido y modelando cada rosetón a mano.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-medium text-brand-muted pt-1">
+          <span>✦ Horneo sobre pedido</span>
+          <span>✦ Rellenos caseros generosos</span>
+          <span>✦ Traslado cuidado en CABA y GBA</span>
+        </div>
+        <p class="font-script text-2xl text-[#B25367] -rotate-2 pt-1">— Con amor, Mis Souvenir ♡</p>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2.5 section-header">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#B25367]">Menú de Degustación</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-charcoal tracking-[0.01em]">
+          El Secreto está <span class="italic text-[#B25367]">Adentro</span>
+        </h2>
+        <p class="text-sm sm:text-base text-brand-warmBrown/80 leading-relaxed">
+          Explorá nuestros tres maridajes estrella de bizcocho y relleno y sumá tu favorito directamente a tu pedido.
+        </p>
+      </div>
+
+      <!-- Pestañas Elegantes Tipo Menú de Degustación -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10" role="tablist" aria-label="Sabores y rellenos estrella">
+        <button type="button" id="flavor-tab-vainilla" role="tab" aria-selected="true" onclick="selectTastingFlavor('vainilla')" class="flavor-tab active px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold">
+          Vainilla &amp; Dulce de Leche
+        </button>
+        <button type="button" id="flavor-tab-chocolate" role="tab" aria-selected="false" onclick="selectTastingFlavor('chocolate')" class="flavor-tab px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold">
+          Chocolate Intenso &amp; Ganache
+        </button>
+        <button type="button" id="flavor-tab-limon" role="tab" aria-selected="false" onclick="selectTastingFlavor('limon')" class="flavor-tab px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold">
+          Limón, Amapolas &amp; Frutos Rojos
+        </button>
+      </div>
+
+      <!-- Tarjeta Sensorial de Degustación (animada suavemente con GSAP al cambiar) -->
+      <div class="bg-[#FAF7F2] border border-[#EFE7DD] rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-card">
+        <div id="flavor-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Columna Izquierda: Relato Sensorial y CTA -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="space-y-1.5">
+              <span id="flavor-script-note" class="inline-block font-script text-2xl text-[#B25367] -rotate-2">
+                el clásico argentino que nunca falla ♡
+              </span>
+              <h3 id="flavor-title" class="text-2xl sm:text-3xl lg:text-[2.1rem] font-serif font-bold text-brand-charcoal leading-tight">
+                Vainilla Natural &amp; Dulce de Leche Repostero
+              </h3>
+              <p id="flavor-lead" class="text-sm sm:text-base text-brand-warmBrown/90 leading-relaxed">
+                Un bizcocho dorado de miga tierna y perfumada con esencia natural de vainilla, abrazado por capas generosas de dulce de leche repostero tradicional.
+              </p>
+            </div>
+
+            <!-- 3 Notas Sensoriales -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+              <div class="bg-[#FFFDF9] border border-[#EFE7DD] rounded-2xl p-4 space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#B25367] block">La Miga</span>
+                <p id="flavor-miga" class="text-xs text-brand-warmBrown leading-relaxed">Esponjosa, aireada y con notas cálidas de vainilla y manteca.</p>
+              </div>
+              <div class="bg-[#FFFDF9] border border-[#EFE7DD] rounded-2xl p-4 space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#B25367] block">Humedad</span>
+                <p id="flavor-humedad" class="text-xs text-brand-warmBrown leading-relaxed">Embebida con almíbar liviano casero para mantener frescura.</p>
+              </div>
+              <div class="bg-[#FFFDF9] border border-[#EFE7DD] rounded-2xl p-4 space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#B25367] block">El Relleno</span>
+                <p id="flavor-relleno" class="text-xs text-brand-warmBrown leading-relaxed">Dulce de leche repostero cremoso en dos cortes abundantes.</p>
+              </div>
+            </div>
+
+            <!-- CTA Directo al Cotizador -->
+            <div class="pt-2">
+              <button type="button" id="flavor-cta-btn" onclick="applySelectedFlavorToConfig()" class="inline-flex items-center justify-center gap-2 bg-[#D97D90] hover:bg-[#B25367] text-white text-xs sm:text-sm font-semibold px-7 py-3.5 rounded-full shadow-soft transition-all duration-300 hover:-translate-y-0.5 active:scale-95">
+                <span>Elegir este sabor en mi pedido</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Ficha de Recetario Artesanal + Perfil de Sabor -->
+          <div class="lg:col-span-5">
+            <div class="bg-[#FFFDF9] border border-[#EFE7DD] rounded-3xl p-6 sm:p-7 space-y-5 shadow-card relative">
+              <div class="flex items-center justify-between border-b border-[#EFE7DD] pb-3.5">
+                <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B25367]">Ficha de Pastelería</span>
+                <span id="flavor-badge" class="text-[11px] font-semibold text-brand-warmBrown bg-[#F7DCE2]/70 px-3 py-1 rounded-full">Favorito de Cumples</span>
+              </div>
+
+              <!-- Medidores Sensoriales Minimalistas (Dulzor, Intensidad, Humedad) -->
+              <div class="bg-[#FAF7F2] border border-[#EFE7DD] rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-brand-warmBrown font-medium">Dulzor</span>
+                  <div id="flavor-meter-dulzor" class="flex items-center gap-1.5" aria-label="Dulzor 4 de 5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#EFE7DD]"></span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-brand-warmBrown font-medium">Intensidad</span>
+                  <div id="flavor-meter-intensidad" class="flex items-center gap-1.5" aria-label="Intensidad 3 de 5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#EFE7DD]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#EFE7DD]"></span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-brand-warmBrown font-medium">Humedad</span>
+                  <div id="flavor-meter-humedad" class="flex items-center gap-1.5" aria-label="Humedad 5 de 5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B25367]"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div class="flex items-start justify-between gap-4 border-b border-dashed border-[#EFE7DD] pb-2.5">
+                  <span class="text-brand-muted font-medium">Bizcocho</span>
+                  <span id="flavor-card-masa" class="font-semibold text-brand-charcoal text-right">Vainilla Natural de Madagascar</span>
+                </div>
+                <div class="flex items-start justify-between gap-4 border-b border-dashed border-[#EFE7DD] pb-2.5">
+                  <span class="text-brand-muted font-medium">Relleno Estrella</span>
+                  <span id="flavor-card-relleno" class="font-semibold text-brand-charcoal text-right">Dulce de Leche Repostero Clásico</span>
+                </div>
+                <div class="flex items-start justify-between gap-4">
+                  <span class="text-brand-muted font-medium">Maridaje ideal</span>
+                  <span id="flavor-card-pairing" class="font-semibold text-brand-charcoal text-right">Cumpleaños infantiles, fútbol y comuniones</span>
+                </div>
+              </div>
+
+              <p id="flavor-chef-note" class="font-script text-xl text-[#B25367] -rotate-2 pt-1 text-center">
+                miga súper húmeda, horneada el mismo día ♡
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Divisor Ondulado Crema/Merengue (Sabores #FFFDF9 → Configurador #FAF7F2) -->
+  <div class="w-full overflow-hidden leading-none bg-[#FFFDF9]" aria-hidden="true">
+    <svg class="w-full h-7 sm:h-10 block" viewBox="0 0 1440 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,30 C320,0 680,52 1040,20 C1240,2 1360,24 1440,28 L1440,54 L0,54 Z" fill="#FAF7F2"/>
+    </svg>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CONFIGURADOR Y COTIZADOR MULTICATEGORÍA PARA WHATSAPP -->
+  <!-- ========================================================================= -->
+  <section id="configurador" class="py-16 lg:py-24 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-xl mx-auto mb-12 space-y-2.5 section-header">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#B25367]">Cotizador Ágil en Línea</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-brand-charcoal">
+          Armá tu cotización para <span class="italic text-[#B25367]">cualquier ocasión</span>
+        </h2>
+        <p class="text-sm sm:text-base text-brand-warmBrown/80 leading-relaxed">
+          Elegí tu combo o diseño personalizado y te preparamos el mensaje de WhatsApp listo para enviar.
+        </p>
+      </div>
+
+      <!-- Formulario boutique sobre tarjeta papel algodón cálido (#FFFDF9) -->
+      <div class="bg-[#FFFDF9] border border-[#EFE7DD] rounded-[2rem] p-6 sm:p-10 shadow-card space-y-7 configurator-card">
+        
+        <!-- PASO 1: Categoría Principal (Promos #1 default, Torta #2, Comunión #3, Ramos #4) -->
+        <div class="space-y-4">
+          <label class="block text-sm font-bold text-brand-charcoal flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-[#B25367] text-white text-xs flex items-center justify-center font-bold">1</span>
+            ¿Qué tipo de pedido querés cotizar?
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            
+            <!-- 1. Promo Torta + Cupcakes (Default) -->
+            <label class="cursor-pointer group">
+              <input type="radio" name="main_cat" value="Promo Torta + Cupcakes Souvenir" class="peer sr-only" checked onchange="handleCategoryChange()">
+              <div class="p-4 rounded-2xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-center space-y-1.5 h-full flex flex-col justify-center">
+                <span class="text-2xl block">🎉</span>
+                <span class="block font-bold text-xs text-brand-charcoal">Promo Torta + Cupcakes</span>
+                <span class="block text-[10px] text-[#B25367] font-bold uppercase tracking-wider">Más Pedido</span>
+              </div>
+            </label>
+
+            <!-- 2. Solo Torta Temática -->
+            <label class="cursor-pointer group">
+              <input type="radio" name="main_cat" value="Torta Temática (Fútbol / Personajes)" class="peer sr-only" onchange="handleCategoryChange()">
+              <div class="p-4 rounded-2xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-center space-y-1.5 h-full flex flex-col justify-center">
+                <span class="text-2xl block">🎂</span>
+                <span class="block font-bold text-xs text-brand-charcoal">Solo Torta Temática</span>
+                <span class="block text-[10px] text-brand-muted font-medium">Cumpleaños</span>
+              </div>
+            </label>
+
+            <!-- 3. Comunión & Eventos -->
+            <label class="cursor-pointer group">
+              <input type="radio" name="main_cat" value="Comunión / Bautismo / 15 Años" class="peer sr-only" onchange="handleCategoryChange()">
+              <div class="p-4 rounded-2xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-center space-y-1.5 h-full flex flex-col justify-center">
+                <span class="text-2xl block">🕊️</span>
+                <span class="block font-bold text-xs text-brand-charcoal">Comunión &amp; Eventos</span>
+                <span class="block text-[10px] text-brand-muted font-medium">Mesa dulce</span>
+              </div>
+            </label>
+
+            <!-- 4. Ramos Cupcakes (4to lugar) -->
+            <label class="cursor-pointer group">
+              <input type="radio" name="main_cat" value="Ramo Floral de Cupcakes" class="peer sr-only" onchange="handleCategoryChange()">
+              <div class="p-4 rounded-2xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-center space-y-1.5 h-full flex flex-col justify-center">
+                <span class="text-2xl block">🌸</span>
+                <span class="block font-bold text-xs text-brand-charcoal">Ramos Cupcakes</span>
+                <span class="block text-[10px] text-brand-muted font-medium">7 flores listas</span>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- PASO 2 DINÁMICO: Detalles según categoría -->
+        <div id="dynamic-details-block" class="space-y-4 pt-6 border-t border-[#EFE7DD]">
+          
+          <!-- Bloque Promo Torta + Cupcakes -->
+          <div id="block-promos-options" class="space-y-4">
+            <label class="block text-xs font-bold text-[#B25367] uppercase tracking-wider">
+              Elegí el estilo de tu Promo Torta + Cupcakes
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="sub_promo" value="Promo Fútbol (Torta del Club + Cupcake Souvenir)" class="peer sr-only" checked onchange="updateFullQuote()">
+                <div class="p-3.5 rounded-xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-xs text-center font-semibold text-brand-charcoal">
+                  ⚽ Promo Fútbol (Vélez, River, Boca)
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="sub_promo" value="Promo Personajes (Torta + Cupcakes con Toppers)" class="peer sr-only" onchange="updateFullQuote()">
+                <div class="p-3.5 rounded-xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-xs text-center font-semibold text-brand-charcoal">
+                  🏎️ Promo Hot Wheels / Stitch / Infantil
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="sub_promo" value="Promo Ceremonias (Torta + Cupcakes Cruz + Cookies)" class="peer sr-only" onchange="updateFullQuote()">
+                <div class="p-3.5 rounded-xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-xs text-center font-semibold text-brand-charcoal">
+                  🕊️ Promo Comunión / Bautismo
+                </div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <input type="text" id="promo-tematica-input" placeholder="Club o temática deseada (Ej: Vélez, River, Hot Wheels)" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" oninput="updateFullQuote()">
+              <select id="promo-cupcakes-cant" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" onchange="updateFullQuote()">
+                <option value="Torta + 6 Cupcakes Souvenir">Torta + 6 Cupcakes Souvenir</option>
+                <option value="Torta + 12 Cupcakes Souvenir (1 docena)">Torta + 12 Cupcakes Souvenir (1 docena)</option>
+                <option value="Torta + 24 Cupcakes Souvenir (2 docenas)">Torta + 24 Cupcakes Souvenir (2 docenas)</option>
+                <option value="Combo Completo con Cookies y Donas">Combo Completo con Cookies y Donas</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Bloque Solo Torta Temática -->
+          <div id="block-tortas-options" class="space-y-4 hidden">
+            <label class="block text-xs font-bold text-[#B25367] uppercase tracking-wider">
+              Temática y tamaño de la torta
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" id="torta-tematica-input" placeholder="Ej: River Plate, Boca, Stitch, Hello Kitty..." class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" oninput="updateFullQuote()">
+              <select id="torta-personas-select" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" onchange="updateFullQuote()">
+                <option value="Para 10 a 15 personas (aprox 1.5kg - 2kg)">Para 10 a 15 personas (aprox 1.5kg - 2kg)</option>
+                <option value="Para 15 a 25 personas (aprox 2.5kg - 3kg)">Para 15 a 25 personas (aprox 2.5kg - 3kg)</option>
+                <option value="Para más de 30 personas (Torta de 2 pisos)">Para más de 30 personas (Torta de 2 pisos)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Bloque Ramos -->
+          <div id="block-ramos-options" class="space-y-4 hidden">
+            <label class="block text-xs font-bold text-[#B25367] uppercase tracking-wider">
+              Variedad de Ramo
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="sub_ramo" value="Girasoles Sunshine con Oreo" data-price="19500" class="peer sr-only" checked onchange="updateFullQuote()">
+                <div class="p-3.5 rounded-xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-xs text-center font-semibold text-brand-charcoal">
+                  🌻 Girasoles con Oreo ($19.500)
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="sub_ramo" value="Margaritas Silvestres" data-price="18500" class="peer sr-only" onchange="updateFullQuote()">
+                <div class="p-3.5 rounded-xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-xs text-center font-semibold text-brand-charcoal">
+                  🌼 Margaritas Silvestres ($18.500)
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="sub_ramo" value="Rosas Romance" data-price="20000" class="peer sr-only" onchange="updateFullQuote()">
+                <div class="p-3.5 rounded-xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-xs text-center font-semibold text-brand-charcoal">
+                  🌹 Rosas Romance ($20.000)
+                </div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <label class="cursor-pointer">
+                <input type="radio" name="ramo_format" value="Ramo Envuelto con Lazo" class="peer sr-only" checked onchange="updateFullQuote()">
+                <div class="p-3 rounded-xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-xs text-center font-semibold text-brand-charcoal">
+                  💐 Ramo Tradicional Envuelto
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="ramo_format" value="Caja Kraft con Dedicatoria" class="peer sr-only" onchange="updateFullQuote()">
+                <div class="p-3 rounded-xl border border-[#EFE7DD] peer-checked:border-[#B25367] peer-checked:bg-[#FDF2F4] bg-[#FAF7F2] hover:border-[#D97D90] transition-all text-xs text-center font-semibold text-brand-charcoal">
+                  📦 Caja Kraft con Dedicatoria
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bloque Comunión & Eventos -->
+          <div id="block-comunion-options" class="space-y-4 hidden">
+            <label class="block text-xs font-bold text-[#B25367] uppercase tracking-wider">
+              Detalle de la Ceremonia
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <select id="comunion-tipo-select" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" onchange="updateFullQuote()">
+                <option value="Primera Comunión">Primera Comunión</option>
+                <option value="Bautismo">Bautismo</option>
+                <option value="Baby Shower">Baby Shower</option>
+                <option value="Fiesta de 15 Años">Fiesta de 15 Años</option>
+              </select>
+              <input type="text" id="comunion-nombre-input" placeholder="Nombre del agasajado (Ej: Benja, Eliseo, etc.)" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" oninput="updateFullQuote()">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PASO 3: Relleno & Masa -->
+        <div id="block-bizcocho-relleno" class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-6 border-t border-[#EFE7DD]">
+          <div class="space-y-1.5">
+            <label for="masa-select" class="block text-xs font-bold text-brand-charcoal">
+              Bizcocho preferido
+            </label>
+            <select id="masa-select" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm font-medium" onchange="updateFullQuote()">
+              <option value="Vainilla Natural de Madagascar">Vainilla Natural Suave</option>
+              <option value="Chocolate Húmedo Intenso">Chocolate Húmedo Intenso</option>
+              <option value="Limón y Amapolas">Limón y Amapolas Aromáticas</option>
+              <option value="Mitad Vainilla y Mitad Chocolate">Mixto (Vainilla &amp; Chocolate)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="relleno-select" class="block text-xs font-bold text-brand-charcoal">
+              Relleno estrella
+            </label>
+            <select id="relleno-select" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm font-medium" onchange="updateFullQuote()">
+              <option value="Dulce de Leche Repostero Clásico">Dulce de Leche Repostero Tradicional</option>
+              <option value="Ganache de Chocolate Semiamargo">Ganache de Chocolate Semiamargo</option>
+              <option value="Frutos Rojos Caseros">Dulce Casero de Frutos Rojos</option>
+              <option value="Crema Bariloche (DDL + Chocolate)">Crema Bariloche</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PASO 4: Fecha, Dedicatoria y Zona -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label for="input-dedicatoria" class="block text-xs font-bold text-brand-charcoal">
+              Nombre / Aclaraciones
+            </label>
+            <input type="text" id="input-dedicatoria" placeholder="Ej: Cumple 10 años, Feliz Día..." class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" oninput="updateFullQuote()">
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="input-fecha" class="block text-xs font-bold text-brand-charcoal">
+              Fecha del evento
+            </label>
+            <input type="date" id="input-fecha" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" onchange="updateFullQuote()">
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="select-zona" class="block text-xs font-bold text-brand-charcoal">
+              Retiro / Entrega
+            </label>
+            <select id="select-zona" class="w-full light-input rounded-xl px-4 py-3 text-xs sm:text-sm" onchange="updateFullQuote()">
+              <option value="Retiro en Monte Castro (Sin cargo)">Retiro en Monte Castro (Sin cargo)</option>
+              <option value="Envío en CABA">Envío en CABA (A coordinar)</option>
+              <option value="Envío en GBA Norte / Oeste / Sur">Envío en GBA (A coordinar)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- RESUMEN FINAL EN ROSA EMPOLVADO SUAVE (#FDF2F4) CON VISTA PREVIA VIVA -->
+        <div class="bg-[#FDF2F4] p-6 sm:p-7 rounded-2xl border border-[#F7DCE2] space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F2D2DA] pb-4">
+            <div>
+              <span class="text-xs text-[#B25367] uppercase tracking-wider font-semibold block mb-1">Presupuesto Estimado</span>
+              <div class="text-2xl sm:text-3xl font-sans font-extrabold text-brand-charcoal tracking-tight" id="summary-price">Consultar Promo</div>
+            </div>
+            <div class="text-xs text-brand-warmBrown text-left sm:text-right">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></span>
+              <strong>Seña previa</strong> para reservar tu fecha en agenda.
+            </div>
+          </div>
+
+          <!-- Vista Previa Viva del Resumen (2 líneas) -->
+          <div class="bg-[#FFFDF9]/90 border border-[#F2D2DA] rounded-xl px-4 py-3 space-y-1 text-xs">
+            <p id="summary-live-preview-main" class="font-semibold text-brand-charcoal truncate">
+              Promo Torta + Cupcakes Souvenir · Torta + 6 Cupcakes Souvenir
+            </p>
+            <p id="summary-live-preview-meta" class="text-brand-warmBrown/85 truncate">
+              Vainilla Natural de Madagascar + Dulce de Leche Repostero Clásico · Retiro en Monte Castro (Sin cargo)
+            </p>
+          </div>
+
+          <!-- Botón de WhatsApp dinámico -->
+          <a id="btn-whatsapp-order" href="#" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1FB858] text-white text-sm sm:text-base font-bold py-4 px-6 rounded-full shadow-[0_10px_24px_rgba(37,211,102,0.3)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+            <span>Consultar Disponibilidad por WhatsApp</span>
+          </a>
+
+          <p class="text-[11px] text-center text-brand-warmBrown/85 leading-relaxed">
+            <strong>Consultar disponibilidad por WhatsApp no te compromete</strong> · Retiro sin cargo en Monte Castro o envío cuidado en CABA y GBA.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- PREGUNTAS FRECUENTES -->
+  <!-- ========================================================================= -->
+  <section id="preguntas" class="py-16 lg:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-xl mx-auto mb-12 space-y-3 section-header">
+      <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-deepRose">Preguntas Frecuentes</span>
+      <h2 class="text-3xl sm:text-4xl font-serif font-bold text-brand-charcoal">
+        Todo lo que necesitás saber <span class="italic text-brand-deepRose">antes de encargar</span>
+      </h2>
+    </div>
+
+    <div class="space-y-3.5">
+      <details class="bg-white rounded-2xl p-6 border border-brand-border shadow-card group cursor-pointer transition-colors hover:border-brand-rose/60">
+        <summary class="font-bold text-sm sm:text-base text-brand-charcoal flex items-center justify-between list-none gap-4">
+          <span>¿Cómo funcionan las promos de Torta + Cupcakes?</span>
+          <span class="text-brand-deepRose group-open:rotate-180 transition-transform duration-200 text-xs shrink-0">▼</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-brand-warmBrown/85 mt-3.5 leading-relaxed">
+          Diseñamos la torta principal con la temática elegida (club de fútbol, personajes, comunión) y preparamos cupcakes en sintonía de colores y toppings. Los cupcakes pueden entregarse en bandeja para la mesa dulce o en <strong class="text-brand-charcoal">bolsitas individuales de celofán con lazo y sticker</strong> listos para que los invitados se lleven de recuerdo.
+        </p>
+      </details>
+
+      <details class="bg-white rounded-2xl p-6 border border-brand-border shadow-card group cursor-pointer transition-colors hover:border-brand-rose/60">
+        <summary class="font-bold text-sm sm:text-base text-brand-charcoal flex items-center justify-between list-none gap-4">
+          <span>¿Hacen tortas de otros clubes de fútbol o personajes que no estén en la foto?</span>
+          <span class="text-brand-deepRose group-open:rotate-180 transition-transform duration-200 text-xs shrink-0">▼</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-brand-warmBrown/85 mt-3.5 leading-relaxed">
+          ¡Totalmente! Trabajamos con todos los equipos (Racing, San Lorenzo, Independiente, Huracán, etc.) y cualquier dibujo o película. Podés enviarnos una imagen de referencia que te guste y la adaptamos a nuestro estilo artesanal.
+        </p>
+      </details>
+
+      <details class="bg-white rounded-2xl p-6 border border-brand-border shadow-card group cursor-pointer transition-colors hover:border-brand-rose/60">
+        <summary class="font-bold text-sm sm:text-base text-brand-charcoal flex items-center justify-between list-none gap-4">
+          <span>¿Con cuánta anticipación debo reservar mi fecha?</span>
+          <span class="text-brand-deepRose group-open:rotate-180 transition-transform duration-200 text-xs shrink-0">▼</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-brand-warmBrown/85 mt-3.5 leading-relaxed">
+          Sugerimos un mínimo de <strong class="text-brand-charcoal">48 a 72 horas</strong> para ramos o tortas simples. Para eventos con mesas dulces completas (Comunión, 15 Años, combos grandes), recomendamos asegurar la fecha con <strong class="text-brand-charcoal">10 a 20 días de anticipación</strong> ya que los cupos semanales de horneo son limitados.
+        </p>
+      </details>
+
+      <details class="bg-white rounded-2xl p-6 border border-brand-border shadow-card group cursor-pointer transition-colors hover:border-brand-rose/60">
+        <summary class="font-bold text-sm sm:text-base text-brand-charcoal flex items-center justify-between list-none gap-4">
+          <span>¿Cómo calculo el tamaño de la torta según la cantidad de invitados?</span>
+          <span class="text-brand-deepRose group-open:rotate-180 transition-transform duration-200 text-xs shrink-0">▼</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-brand-warmBrown/85 mt-3.5 leading-relaxed">
+          Como referencia práctica en pastelería artesanal, se calcula aproximadamente <strong class="text-brand-charcoal">100 g por persona</strong>: una torta de 1,5 a 2 kg rinde de 12 a 18 porciones; de 2,5 a 3 kg cubre entre 20 y 28 invitados; y para más de 30 invitados recomendamos torta de 2 pisos o sumar una <strong class="text-brand-charcoal">Promo con Cupcakes</strong> para que todos disfruten y se lleven souvenir.
+        </p>
+      </details>
+
+      <details class="bg-white rounded-2xl p-6 border border-brand-border shadow-card group cursor-pointer transition-colors hover:border-brand-rose/60">
+        <summary class="font-bold text-sm sm:text-base text-brand-charcoal flex items-center justify-between list-none gap-4">
+          <span>¿Por dónde se retira y cómo son los envíos?</span>
+          <span class="text-brand-deepRose group-open:rotate-180 transition-transform duration-200 text-xs shrink-0">▼</span>
+        </summary>
+        <p class="text-xs sm:text-sm text-brand-warmBrown/85 mt-3.5 leading-relaxed">
+          El retiro sin cargo es por nuestro punto de entrega en <strong class="text-brand-charcoal">Monte Castro, CABA</strong>. Si preferís envío, coordinamos con autos de confianza acondicionados para que las creaciones lleguen impecables a cualquier punto de CABA o GBA.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- FOOTER LUMINOSO EN CREMA CÁLIDO (#F3ECE4) -->
+  <!-- ========================================================================= -->
+  <footer class="bg-brand-sand text-brand-warmBrown pt-16 pb-10 border-t border-[#E6DACB]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E3D6C7]">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-4 space-y-4 text-center md:text-left">
+          <div class="inline-flex items-center gap-3">
+            <img src="logos/Logo%20PNG.png" alt="Mis Souvenir" class="h-14 w-auto object-contain">
+            <div class="text-left">
+              <span class="font-serif text-xl font-bold text-brand-charcoal block leading-none">Mis Souvenir</span>
+              <span class="text-[10px] text-brand-deepRose uppercase tracking-[0.16em] block font-bold mt-1">Pastelería Artesanal</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-warmBrown/90 max-w-xs mx-auto md:mx-0 leading-relaxed">
+            Pastelería de autor y recuerdos dulces en Buenos Aires. Endulzamos cumpleaños, comuniones y momentos que quedan para siempre.
+          </p>
+        </div>
+
+        <!-- Links Column -->
+        <div class="md:col-span-2 space-y-2.5 text-center md:text-left text-xs sm:text-sm">
+          <h4 class="text-xs font-bold text-brand-charcoal uppercase tracking-widest mb-3">Navegación</h4>
+          <a href="#categorias" class="block hover:text-brand-deepRose transition-colors">Categorías</a>
+          <a href="#promos" class="block hover:text-brand-deepRose transition-colors">Promos Combos</a>
+          <a href="#catalogo" class="block hover:text-brand-deepRose transition-colors">Catálogo</a>
+          <a href="#configurador" class="block hover:text-brand-deepRose transition-colors">Cotizador Online</a>
+          <a href="#preguntas" class="block hover:text-brand-deepRose transition-colors">Preguntas</a>
+        </div>
+
+        <!-- Zone & Delivery Column -->
+        <div class="md:col-span-4 space-y-2.5 text-center md:text-left text-xs sm:text-sm">
+          <h4 class="text-xs font-bold text-brand-charcoal uppercase tracking-widest mb-3">Zona &amp; Entregas</h4>
+          <p><strong class="text-brand-charcoal">Ubicación:</strong> Monte Castro, Ciudad de Buenos Aires</p>
+          <p><strong class="text-brand-charcoal">Entregas:</strong> Martes a Domingos con reserva previa</p>
+          <p><strong class="text-brand-charcoal">Especialidades:</strong> Promos Torta + Cupcakes, Comuniones y Ramos Florales</p>
+        </div>
+
+        <!-- Instagram Column -->
+        <div class="md:col-span-2 text-center md:text-right space-y-3">
+          <h4 class="text-xs font-bold text-brand-charcoal uppercase tracking-widest mb-3">Seguinos</h4>
+          <a href="https://www.instagram.com/mis.souvenir/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-brand-deepRose hover:bg-brand-rose text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-colors duration-200 shadow-soft">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>@mis.souvenir</span>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-muted gap-3">
+        <p>© 2026 Mis Souvenir. Todos los derechos reservados. Monte Castro • CABA • Argentina</p>
+        <p class="flex items-center gap-1.5">
+          <span>Hecho con amor y dedicación artesanal</span>
+          <span class="text-brand-deepRose">♥</span>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <!-- ========================================================================= -->
+  <a id="floating-whatsapp" href="https://wa.me/5491100000000?text=Hola%20Mis%20Souvenir!%20Quería%20hacer%20una%20consulta%20por%20las%20promos%20de%20torta%20y%20cupcakes" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#1FB858] text-white p-4 rounded-full shadow-[0_10px_28px_rgba(37,211,102,0.35)] hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center group focus:outline-none focus:ring-4 focus:ring-emerald-500/30" title="Escribinos por WhatsApp" aria-label="Escribir por WhatsApp">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+    </svg>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out text-xs font-bold pl-0 group-hover:pl-2">
+      ¿Hablamos?
+    </span>
+  </a>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT: LOGIC + LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER -->
+  <!-- ========================================================================= -->
+  <script>
+    // Datos de Ramos (usados por toggleView sin modificar)
+    const productData = {
+      1: {
+        title: "Ramo Girasoles con Oreo",
+        ramo: "ramos/ramo%201.png",
+        caja: "ramos/ramo%201%202.png",
+        price: 19500
+      },
+      2: {
+        title: "Ramo Margaritas Silvestres",
+        ramo: "ramos/ramo2.png",
+        caja: "ramos/ramo%202%202.png",
+        price: 18500
+      },
+      3: {
+        title: "Ramo Rosas Romance",
+        ramo: "ramos/ramo3.png",
+        caja: "ramos/ramo3%202.png",
+        price: 20000
+      },
+      4: {
+        title: "Promo Vélez + Cupcake",
+        ramo: "futbol%20tortas/velez.jpeg",
+        caja: "futbol%20tortas/velez.jpeg",
+        price: 0
+      }
+    };
+
+    // Helper para navegación desde categorías circulares
+    function navigateToCategory(cat) {
+      filterCategory(cat);
+      smoothScrollTo('#catalogo');
+    }
+
+    // 2. Toggle Ramo vs Caja (lógica intacta)
+    function toggleView(productId, viewType) {
+      const img = document.getElementById(`img-p${productId}`);
+      const badge = document.getElementById(`badge-p${productId}`);
+      const btnRamo = document.getElementById(`btn-p${productId}-ramo`);
+      const btnCaja = document.getElementById(`btn-p${productId}-caja`);
+
+      gsap.to(img, {
+        opacity: 0.2,
+        scale: 0.95,
+        duration: 0.15,
+        ease: 'power2.in',
+        onComplete: () => {
+          if (viewType === 'caja') {
+            img.src = productData[productId].caja;
+            badge.textContent = productId === 3 ? 'Caja "Feliz Día" con Dedicatoria' : 'Formato Box Kraft';
+            btnCaja.classList.add('bg-white', 'shadow-sm', 'text-brand-deepRose', 'font-bold');
+            btnCaja.classList.remove('text-brand-warmBrown');
+            btnRamo.classList.remove('bg-white', 'shadow-sm', 'text-brand-deepRose', 'font-bold');
+            btnRamo.classList.add('text-brand-warmBrown');
+          } else {
+            img.src = productData[productId].ramo;
+            badge.textContent = 'Formato Bouquet';
+            btnRamo.classList.add('bg-white', 'shadow-sm', 'text-brand-deepRose', 'font-bold');
+            btnRamo.classList.remove('text-brand-warmBrown');
+            btnCaja.classList.remove('bg-white', 'shadow-sm', 'text-brand-deepRose', 'font-bold');
+            btnCaja.classList.add('text-brand-warmBrown');
+          }
+          gsap.to(img, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.25,
+            ease: 'power2.out'
+          });
+        }
+      });
+    }
+
+    // 3. Filtrar pestañas de catálogo (lógica intacta)
+    function filterCategory(cat) {
+      const items = document.querySelectorAll('.cat-item');
+      const tabs = document.querySelectorAll('.tab-btn');
+
+      tabs.forEach(t => t.classList.remove('active'));
+      const activeTab = document.getElementById(`tab-${cat}`);
+      if (activeTab) activeTab.classList.add('active');
+
+      items.forEach(item => {
+        const isMatch = (cat === 'todos') || item.classList.contains(`cat-${cat}`);
+        if (isMatch) {
+          item.style.display = 'flex';
+          gsap.fromTo(item, 
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }
+          );
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (window.ScrollTrigger) {
+        ScrollTrigger.refresh();
+      }
+    }
+
+    // 4. Cambiar formulario según categoría en el configurador
+    function handleCategoryChange() {
+      const selected = document.querySelector('input[name="main_cat"]:checked').value;
+      const blockPromos = document.getElementById('block-promos-options');
+      const blockTortas = document.getElementById('block-tortas-options');
+      const blockRamos = document.getElementById('block-ramos-options');
+      const blockComunion = document.getElementById('block-comunion-options');
+
+      blockPromos.classList.add('hidden');
+      blockTortas.classList.add('hidden');
+      blockRamos.classList.add('hidden');
+      blockComunion.classList.add('hidden');
+
+      let targetBlock = null;
+      if (selected.includes('Promo Torta')) {
+        targetBlock = blockPromos;
+      } else if (selected.includes('Torta Temática')) {
+        targetBlock = blockTortas;
+      } else if (selected.includes('Ramo')) {
+        targetBlock = blockRamos;
+      } else if (selected.includes('Comunión')) {
+        targetBlock = blockComunion;
+      }
+
+      if (targetBlock) {
+        targetBlock.classList.remove('hidden');
+        gsap.fromTo(targetBlock,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }
+        );
+      }
+
+      updateFullQuote();
+    }
+
+    // 5. Preseleccionar desde cards y navegación suave
+    function quoteSpecificProduct(prodName) {
+      const radios = Array.from(document.querySelectorAll('input[name="main_cat"]'));
+      if (prodName.includes('Promo') || prodName.includes('Combo')) {
+        const r = radios.find(el => el.value.includes('Promo Torta'));
+        if (r) r.checked = true;
+        const subPromos = Array.from(document.querySelectorAll('input[name="sub_promo"]'));
+        if (prodName.includes('Hot Wheels') || prodName.includes('Personaje') || prodName.includes('Stitch')) {
+          const sp = subPromos.find(el => el.value.includes('Personajes'));
+          if (sp) sp.checked = true;
+        } else if (prodName.includes('Comunión') || prodName.includes('Bautismo')) {
+          const sp = subPromos.find(el => el.value.includes('Ceremonias'));
+          if (sp) sp.checked = true;
+        } else {
+          const sp = subPromos.find(el => el.value.includes('Fútbol'));
+          if (sp) sp.checked = true;
+        }
+        document.getElementById('promo-tematica-input').value = prodName;
+      } else if (prodName.includes('Torta') && (prodName.includes('River') || prodName.includes('Boca') || prodName.includes('Estudiantes') || prodName.includes('Stitch') || prodName.includes('Personaje'))) {
+        const r = radios.find(el => el.value.includes('Torta Temática'));
+        if (r) r.checked = true;
+        document.getElementById('torta-tematica-input').value = prodName;
+      } else if (prodName.includes('Comunión') || prodName.includes('Baby')) {
+        const r = radios.find(el => el.value.includes('Comunión'));
+        if (r) r.checked = true;
+        const tipoSelect = document.getElementById('comunion-tipo-select');
+        if (tipoSelect) {
+          tipoSelect.value = prodName.includes('Baby') ? 'Baby Shower' : 'Primera Comunión';
+        }
+      }
+      handleCategoryChange();
+      smoothScrollTo('#configurador');
+    }
+
+    function selectProductForConfig(ramoName, price) {
+      const radios = Array.from(document.querySelectorAll('input[name="main_cat"]'));
+      const ramoRadio = radios.find(el => el.value.includes('Ramo'));
+      if (ramoRadio) ramoRadio.checked = true;
+      handleCategoryChange();
+      
+      const subRadios = document.querySelectorAll('input[name="sub_ramo"]');
+      subRadios.forEach(r => {
+        if (r.value.includes(ramoName.split(' ')[0])) {
+          r.checked = true;
+        }
+      });
+      updateFullQuote();
+      smoothScrollTo('#configurador');
+    }
+
+    // 6. Resumen y Link WhatsApp (lógica intacta)
+    function updateFullQuote() {
+      const mainCat = document.querySelector('input[name="main_cat"]:checked').value;
+      const dedicatoria = document.getElementById('input-dedicatoria').value.trim();
+      const fecha = document.getElementById('input-fecha').value;
+      const zona = document.getElementById('select-zona').value;
+      const masa = document.getElementById('masa-select').value;
+      const relleno = document.getElementById('relleno-select').value;
+      const priceElem = document.getElementById('summary-price');
+
+      let detailText = "";
+      let priceLabel = "A cotizar según diseño";
+      let previewMain = mainCat;
+
+      if (mainCat.includes('Promo Torta')) {
+        const subPromo = document.querySelector('input[name="sub_promo"]:checked').value;
+        const tematica = document.getElementById('promo-tematica-input').value.trim() || 'Club o temática a coordinar';
+        const cantCupcakes = document.getElementById('promo-cupcakes-cant').value;
+        priceLabel = `Consultar según cantidad`;
+        detailText = `🎁 *Promo:* ${subPromo}\n🎨 *Temática:* ${tematica}\n🧁 *Combo:* ${cantCupcakes}\n🍰 *Bizcocho:* ${masa}\n✨ *Relleno:* ${relleno}`;
+        previewMain = `${cantCupcakes} · ${tematica}`;
+      } else if (mainCat.includes('Torta Temática')) {
+        const tematica = document.getElementById('torta-tematica-input').value.trim() || 'Fútbol / Personajes';
+        const personas = document.getElementById('torta-personas-select').value;
+        priceLabel = `A cotizar por kilo`;
+        detailText = `🎂 *Torta Temática:* ${tematica}\n👥 *Tamaño:* ${personas}\n🍰 *Bizcocho:* ${masa}\n✨ *Relleno:* ${relleno}`;
+        previewMain = `Torta ${tematica} · ${personas}`;
+      } else if (mainCat.includes('Ramo')) {
+        const subRamoRadio = document.querySelector('input[name="sub_ramo"]:checked');
+        const ramoFormat = document.querySelector('input[name="ramo_format"]:checked').value;
+        const subRamoName = subRamoRadio ? subRamoRadio.value : 'Girasoles Sunshine con Oreo';
+        const price = subRamoRadio ? parseInt(subRamoRadio.dataset.price) : 19500;
+        priceLabel = `$${price.toLocaleString('es-AR')} ARS`;
+        detailText = `💐 *Producto:* ${subRamoName}\n📦 *Presentación:* ${ramoFormat}\n🍰 *Bizcocho:* ${masa}\n✨ *Relleno:* ${relleno}`;
+        previewMain = `${subRamoName} · ${ramoFormat}`;
+      } else if (mainCat.includes('Comunión')) {
+        const tipo = document.getElementById('comunion-tipo-select').value;
+        const agasajado = document.getElementById('comunion-nombre-input').value.trim() || 'A definir';
+        priceLabel = `A cotizar por piezas`;
+        detailText = `🕊️ *Ceremonia:* ${tipo}\n⭐ *Agasajado/a:* ${agasajado}\n🍰 *Bizcocho:* ${masa}\n✨ *Relleno:* ${relleno}`;
+        previewMain = `${tipo}${agasajado !== 'A definir' ? ' (' + agasajado + ')' : ''}`;
+      }
+
+      priceElem.textContent = priceLabel;
+
+      const previewMainEl = document.getElementById('summary-live-preview-main');
+      const previewMetaEl = document.getElementById('summary-live-preview-meta');
+      if (previewMainEl) previewMainEl.textContent = previewMain;
+      if (previewMetaEl) {
+        const fechaLabel = fecha ? `Fecha: ${fecha}` : 'Fecha a coordinar';
+        previewMetaEl.textContent = `${masa} + ${relleno} · ${fechaLabel} · ${zona}`;
+      }
+
+      let msg = `¡Hola Mis Souvenir! 🎉 Armé mi consulta desde la web:\n\n`;
+      msg += `⭐ *Categoría:* ${mainCat}\n`;
+      msg += `${detailText}\n`;
+      if (dedicatoria) {
+        msg += `💌 *Nombre / Aclaración:* "${dedicatoria}"\n`;
+      }
+      if (fecha) {
+        msg += `📅 *Fecha del evento:* ${fecha}\n`;
+      } else {
+        msg += `📅 *Fecha:* A coordinar con anticipación\n`;
+      }
+      msg += `📍 *Retiro / Envío:* ${zona}\n\n`;
+      msg += `Presupuesto estimado: ${priceLabel}\n`;
+      msg += `¿Tienen disponibilidad en agenda para coordinar los detalles? ¡Muchas gracias!`;
+
+      const phone = "5491100000000"; 
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('btn-whatsapp-order').href = waUrl;
+    }
+
+    // Smooth Scroll Helper (Lenis + Native fallback)
+    let lenisInstance = null;
+    function smoothScrollTo(targetSelector) {
+      if (lenisInstance) {
+        lenisInstance.scrollTo(targetSelector, { offset: -80, duration: 1.1 });
+      } else {
+        const el = document.querySelector(targetSelector);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ---------------------------------------------------------
+    // SECCIÓN SENSORIAL: "EL SECRETO ESTÁ ADENTRO" (SABORES)
+    // ---------------------------------------------------------
+    const tastingFlavors = {
+      vainilla: {
+        scriptNote: 'el clásico argentino que nunca falla ♡',
+        title: 'Vainilla Natural & Dulce de Leche Repostero',
+        lead: 'Un bizcocho dorado de miga tierna y perfumada con esencia natural de vainilla, abrazado por capas generosas de dulce de leche repostero tradicional.',
+        miga: 'Esponjosa, aireada y con notas cálidas de vainilla y manteca.',
+        humedad: 'Embebida con almíbar liviano casero para mantener frescura.',
+        relleno: 'Dulce de leche repostero cremoso en dos cortes abundantes.',
+        badge: 'Favorito de Cumples',
+        meters: { dulzor: 4, intensidad: 3, humedad: 5 },
+        masaValue: 'Vainilla Natural de Madagascar',
+        rellenoValue: 'Dulce de Leche Repostero Clásico',
+        pairing: 'Cumpleaños infantiles, fútbol y comuniones',
+        chefNote: 'miga súper húmeda, horneada el mismo día ♡'
+      },
+      chocolate: {
+        scriptNote: 'profundo, aterciopelado e irresistible ♡',
+        title: 'Chocolate Húmedo Intenso & Ganache Semiamargo',
+        lead: 'Bizcocho de cacao amargo seleccionado con textura aterciopelada y ganache emulsionada a punto sedoso que se funde en boca sin empalagar.',
+        miga: 'Densa, húmeda y con aroma a cacao puro de pastelería.',
+        humedad: 'Humedad natural prolongada con un toque sutil de almíbar.',
+        relleno: 'Ganache batida de chocolate semiamargo con cuerpo firme y suave.',
+        badge: 'Puro Cacao',
+        meters: { dulzor: 3, intensidad: 5, humedad: 5 },
+        masaValue: 'Chocolate Húmedo Intenso',
+        rellenoValue: 'Ganache de Chocolate Semiamargo',
+        pairing: 'Mesas dulces, 15 años y fanáticos del chocolate',
+        chefNote: 'equilibrio perfecto entre cacao y suavidad ♡'
+      },
+      limon: {
+        scriptNote: 'fresco, perfumado y delicadamente frutal ♡',
+        title: 'Limón, Amapolas & Dulce Casero de Frutos Rojos',
+        lead: 'Ralladura fresca de limón y semillas de amapola crujientes en una miga luminosa, contrastada por nuestro dulce artesanal de frutos rojos de cocción lenta.',
+        miga: 'Delicada, cítrica y moteada con semillas de amapola.',
+        humedad: 'Almíbar perfumado con jugo de limón recién exprimido.',
+        relleno: 'Compota casera de frambuesas, arándanos y moras con acidez justa.',
+        badge: 'Toque de Autor',
+        meters: { dulzor: 3, intensidad: 4, humedad: 4 },
+        masaValue: 'Limón y Amapolas',
+        rellenoValue: 'Frutos Rojos Caseros',
+        pairing: 'Bautismos, baby showers, tardes de té y ramos',
+        chefNote: 'cocinado a fuego lento como en recetario casero ♡'
+      }
+    };
+
+    function renderFlavorMeter(containerId, label, level) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.setAttribute('aria-label', `${label} ${level} de 5`);
+      el.innerHTML = Array.from({ length: 5 }, (_, i) =>
+        `<span class="w-2.5 h-2.5 rounded-full ${i < level ? 'bg-[#B25367]' : 'bg-[#EFE7DD]'}"></span>`
+      ).join('');
+    }
+
+    let currentTastingFlavorKey = 'vainilla';
+
+    function selectTastingFlavor(key) {
+      const data = tastingFlavors[key];
+      if (!data) return;
+      currentTastingFlavorKey = key;
+
+      // Update tabs
+      Object.keys(tastingFlavors).forEach((k) => {
+        const tab = document.getElementById(`flavor-tab-${k}`);
+        if (!tab) return;
+        const isActive = k === key;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      const panel = document.getElementById('flavor-panel');
+      const applyContent = () => {
+        const setTxt = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+        setTxt('flavor-script-note', data.scriptNote);
+        setTxt('flavor-title', data.title);
+        setTxt('flavor-lead', data.lead);
+        setTxt('flavor-miga', data.miga);
+        setTxt('flavor-humedad', data.humedad);
+        setTxt('flavor-relleno', data.relleno);
+        setTxt('flavor-badge', data.badge);
+        setTxt('flavor-card-masa', data.masaValue);
+        setTxt('flavor-card-relleno', data.rellenoValue);
+        setTxt('flavor-card-pairing', data.pairing);
+        setTxt('flavor-chef-note', data.chefNote);
+        if (data.meters) {
+          renderFlavorMeter('flavor-meter-dulzor', 'Dulzor', data.meters.dulzor);
+          renderFlavorMeter('flavor-meter-intensidad', 'Intensidad', data.meters.intensidad);
+          renderFlavorMeter('flavor-meter-humedad', 'Humedad', data.meters.humedad);
+        }
+      };
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (panel && !prefersReducedMotion && window.gsap) {
+        gsap.killTweensOf(panel);
+        applyContent();
+        gsap.fromTo(
+          panel,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+        );
+      } else {
+        applyContent();
+      }
+    }
+
+    function applySelectedFlavorToConfig() {
+      const data = tastingFlavors[currentTastingFlavorKey];
+      if (!data) return;
+
+      const masaSelect = document.getElementById('masa-select');
+      const rellenoSelect = document.getElementById('relleno-select');
+      if (masaSelect) masaSelect.value = data.masaValue;
+      if (rellenoSelect) rellenoSelect.value = data.rellenoValue;
+
+      updateFullQuote();
+      smoothScrollTo('#configurador');
+
+      // Subtle warm highlight on flavor selects so user sees pre-selection clearly
+      const flavorBlock = document.getElementById('block-bizcocho-relleno');
+      if (flavorBlock && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.fromTo(
+          flavorBlock,
+          { backgroundColor: 'rgba(247, 220, 226, 0.35)' },
+          { backgroundColor: 'rgba(247, 220, 226, 0)', duration: 1.4, ease: 'power2.out', delay: 0.4 }
+        );
+      }
+    }
+
+    // Initialize Everything on DOMContentLoaded
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Minimum Date Setup
+      const today = new Date();
+      today.setDate(today.getDate() + 2);
+      const minDateStr = today.toISOString().split('T')[0];
+      const fechaInput = document.getElementById('input-fecha');
+      if (fechaInput) {
+        fechaInput.min = minDateStr;
+        fechaInput.value = minDateStr;
+      }
+
+      handleCategoryChange();
+
+      // 2. Mobile Menu Toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // 3. Lenis Smooth Scroll Setup
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+        lenisInstance = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 2,
+          infinite: false
+        });
+
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+          lenisInstance.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => {
+            lenisInstance.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenisInstance.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      }
+
+      // Anchor links interception for Lenis
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#' || !href) return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            smoothScrollTo(href);
+          }
+        });
+      });
+
+      // 4. GSAP Silky Editorial Reveals (Cero Mareo, Cero Zoom Brusco, once: true)
+      if (!prefersReducedMotion && window.gsap && window.ScrollTrigger) {
+        // Hero Soft Editorial Entrance (sin zoom)
+        gsap.from('.hero-copy > *', {
+          y: 20,
+          opacity: 0,
+          stagger: 0.09,
+          duration: 0.85,
+          ease: 'power2.out'
+        });
+
+        gsap.from('.hero-bg-img', {
+          opacity: 0,
+          duration: 1.0,
+          ease: 'power2.out'
+        });
+
+        // Trust Strip Reveal
+        gsap.from('.trust-strip', {
+          y: 18,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.2,
+          ease: 'power2.out'
+        });
+
+        // Circular Categories Soft Reveal (once: true)
+        gsap.from('.categories-grid > button', {
+          scrollTrigger: {
+            trigger: '.categories-grid',
+            start: 'top 86%',
+            once: true
+          },
+          y: 20,
+          opacity: 0,
+          stagger: 0.08,
+          duration: 0.85,
+          ease: 'power2.out'
+        });
+
+        // Section Headers Reveal (once: true)
+        gsap.utils.toArray('.section-header').forEach(header => {
+          gsap.from(header, {
+            scrollTrigger: {
+              trigger: header,
+              start: 'top 88%',
+              once: true
+            },
+            y: 18,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power2.out'
+          });
+        });
+
+        // Revelado Editorial Suave Tipo Espátula en Todas las Fotos de Tortas y Promos (once: true)
+        gsap.utils.toArray('.editorial-photo').forEach(photo => {
+          gsap.from(photo, {
+            scrollTrigger: {
+              trigger: photo,
+              start: 'top 88%',
+              once: true
+            },
+            y: 20,
+            opacity: 0,
+            duration: 0.9,
+            ease: 'power2.out'
+          });
+        });
+
+        // Reviews Soft Reveal (once: true)
+        gsap.from('.reviews-grid > article', {
+          scrollTrigger: {
+            trigger: '.reviews-grid',
+            start: 'top 86%',
+            once: true
+          },
+          y: 20,
+          opacity: 0,
+          stagger: 0.12,
+          duration: 0.85,
+          ease: 'power2.out'
+        });
+
+        // Tasting Menu Card Reveal (once: true)
+        gsap.from('#flavor-panel', {
+          scrollTrigger: {
+            trigger: '#sabores',
+            start: 'top 82%',
+            once: true
+          },
+          y: 20,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power2.out'
+        });
+
+        // Configurator Card Reveal (once: true)
+        gsap.from('.configurator-card', {
+          scrollTrigger: {
+            trigger: '.configurator-card',
+            start: 'top 86%',
+            once: true
+          },
+          y: 20,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power2.out'
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
