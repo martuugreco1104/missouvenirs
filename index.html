@@ -302,45 +302,45 @@
   </header>
 
   <!-- ========================================================================= -->
-  <!-- HERO EDITORIAL EN 2 COLUMNAS EQUILIBRADAS (FOTOGRAFÍA REAL SIN OVERLAYS) -->
+  <!-- HERO EDITORIAL: FONDO DESLIZABLE EN MOBILE / 2 COLUMNAS EN DESKTOP -->
   <!-- ========================================================================= -->
-  <section class="relative w-full bg-[#FAF7F2] pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="hero-section" class="relative w-full bg-[#FAF7F2] min-h-[82vh] sm:min-h-[84vh] lg:min-h-0 flex items-end lg:block pt-36 pb-20 sm:pt-40 sm:pb-24 lg:pt-16 lg:pb-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-        <!-- Columna Izquierda: Tipografía Editorial y CTAs -->
-        <div class="lg:col-span-6 text-center lg:text-left hero-copy space-y-5">
-          <p class="text-[11px] sm:text-xs tracking-[0.22em] font-semibold text-[#B25367] uppercase">
+        <!-- Columna Izquierda: Tipografía Editorial y CTAs (Sobre el fondo en Mobile, Columna Izquierda en Desktop) -->
+        <div class="relative z-20 lg:col-span-6 text-center lg:text-left hero-copy space-y-4 sm:space-y-5 pointer-events-none lg:pointer-events-auto pb-4 lg:pb-0">
+          <p class="text-[11px] sm:text-xs tracking-[0.22em] font-semibold text-[#F9D3DB] lg:text-[#B25367] uppercase drop-shadow-[0_1px_8px_rgba(35,31,28,0.45)] lg:drop-shadow-none">
             PASTELERÍA ARTESANAL • MONTE CASTRO, CABA
           </p>
 
-          <h1 class="text-[2.6rem] sm:text-5xl lg:text-[4.15rem] font-serif font-semibold text-[#231F1C] leading-[1.03] tracking-[-0.015em]">
+          <h1 class="text-[2.55rem] sm:text-5xl lg:text-[4.15rem] font-serif font-semibold text-[#FFFDF9] lg:text-[#231F1C] leading-[1.03] tracking-[-0.015em] drop-shadow-[0_2px_16px_rgba(35,31,28,0.42)] lg:drop-shadow-none">
             Endulzamos tus fiestas
-            <span class="italic font-medium text-[#B25367] block mt-1 text-[2.2rem] sm:text-4xl lg:text-[3.6rem]">con tortas &amp; combos souvenir</span>
+            <span class="italic font-medium text-[#F7C3CE] lg:text-[#B25367] block mt-1 text-[2.15rem] sm:text-4xl lg:text-[3.6rem]">con tortas &amp; combos souvenir</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-[#4A3E39] max-w-lg mx-auto lg:mx-0 leading-relaxed">
+          <p class="text-sm sm:text-base text-[#FAF7F2]/92 lg:text-[#4A3E39] max-w-lg mx-auto lg:mx-0 leading-relaxed drop-shadow-[0_1px_10px_rgba(35,31,28,0.45)] lg:drop-shadow-none">
             Tortas personalizadas, mesas dulces completas, combos con cupcakes y ramos hechos a mano sobre pedido.
           </p>
 
-          <div class="flex flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-            <a href="#catalogo" class="inline-flex items-center justify-center gap-1.5 bg-[#B25367] hover:bg-[#963F52] text-white text-xs sm:text-sm font-medium px-6 sm:px-8 py-3.5 rounded-full shadow-soft transition-all duration-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap">
+          <div class="flex flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 pointer-events-auto">
+            <a href="#catalogo" class="inline-flex items-center justify-center gap-1.5 bg-[#D97D90] hover:bg-[#B25367] lg:bg-[#B25367] lg:hover:bg-[#963F52] text-white text-xs sm:text-sm font-medium px-6 sm:px-8 py-3.5 rounded-full shadow-soft transition-all duration-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap">
               <span>Explorar Catálogo →</span>
             </a>
-            <a href="#configurador" class="inline-flex items-center justify-center bg-[#FFFDF9] hover:bg-white text-[#231F1C] hover:text-[#B25367] text-xs sm:text-sm font-medium px-6 sm:px-7 py-3.5 rounded-full border border-[#E5D9CD] hover:border-[#B25367] transition-all duration-300 active:scale-95 whitespace-nowrap">
+            <a href="#configurador" class="inline-flex items-center justify-center bg-[#FFFDF9]/92 hover:bg-white text-[#231F1C] hover:text-[#B25367] text-xs sm:text-sm font-medium px-6 sm:px-7 py-3.5 rounded-full border border-white/60 lg:border-[#E5D9CD] hover:border-[#B25367] transition-all duration-300 active:scale-95 whitespace-nowrap">
               <span>Cotizar mi Fiesta</span>
             </a>
           </div>
 
-          <p class="text-xs text-[#7A6B63] font-medium tracking-wide pt-1">
+          <p class="text-xs text-[#FAF7F2]/85 lg:text-[#7A6B63] font-medium tracking-wide pt-1 drop-shadow-[0_1px_8px_rgba(35,31,28,0.4)] lg:drop-shadow-none">
             Horneo del día &nbsp;·&nbsp; Envíos en CABA y GBA &nbsp;·&nbsp; Reserva previa
           </p>
         </div>
 
-        <!-- Columna Derecha: Carrusel Deslizable de 3 Fotos Reales Protagonistas -->
-        <div class="lg:col-span-6">
-          <div id="hero-carousel" class="hero-bg-img max-w-lg mx-auto lg:max-w-none" role="region" aria-roledescription="carousel" aria-label="Galería destacada de Mis Souvenir">
-            <div class="relative rounded-[2rem] overflow-hidden shadow-[0_24px_60px_rgba(35,31,28,0.12)] aspect-[4/4.6] sm:aspect-[4/4.2] lg:aspect-[4/4.5] bg-[#F3ECE4] group">
+        <!-- Columna Derecha (Desktop) / Fondo Full-Bleed Deslizable (Mobile): Carrusel de 3 Fotos -->
+        <div class="absolute inset-0 lg:static lg:col-span-6">
+          <div id="hero-carousel" class="hero-bg-img w-full h-full lg:h-auto lg:max-w-none" role="region" aria-roledescription="carousel" aria-label="Galería destacada de Mis Souvenir">
+            <div class="relative w-full h-full lg:rounded-[2rem] overflow-hidden lg:shadow-[0_24px_60px_rgba(35,31,28,0.12)] lg:aspect-[4/4.5] bg-[#231F1C] lg:bg-[#F3ECE4] group">
               
               <!-- Track Deslizable Horizontal (Swipe táctil + Drag desktop) -->
               <div id="hero-slider-track" class="hero-slider-track flex w-full h-full overflow-x-auto snap-x snap-mandatory select-none cursor-grab active:cursor-grabbing">
@@ -358,27 +358,30 @@
                 </div>
               </div>
 
+              <!-- Velo Editorial Cálido SOLO en Mobile para Contraste de Texto sin Ocultar la Torta -->
+              <div class="lg:hidden absolute inset-0 z-[5] pointer-events-none bg-gradient-to-t from-[#231F1C]/85 via-[#231F1C]/42 to-[#231F1C]/15" aria-hidden="true"></div>
+
               <!-- Controles Laterales Discretos -->
-              <button type="button" id="hero-prev-btn" onclick="stepHeroSlide(-1)" aria-label="Foto anterior" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#FFFDF9]/85 hover:bg-[#FFFDF9] text-[#231F1C] hover:text-[#B25367] shadow-md flex items-center justify-center transition-all duration-200 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 active:scale-95">
+              <button type="button" id="hero-prev-btn" onclick="stepHeroSlide(-1)" aria-label="Foto anterior" class="absolute left-3 top-[34%] lg:top-1/2 -translate-y-1/2 z-30 w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#FFFDF9]/85 hover:bg-[#FFFDF9] text-[#231F1C] hover:text-[#B25367] shadow-md flex items-center justify-center transition-all duration-200 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
                 </svg>
               </button>
-              <button type="button" id="hero-next-btn" onclick="stepHeroSlide(1)" aria-label="Foto siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#FFFDF9]/85 hover:bg-[#FFFDF9] text-[#231F1C] hover:text-[#B25367] shadow-md flex items-center justify-center transition-all duration-200 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 active:scale-95">
+              <button type="button" id="hero-next-btn" onclick="stepHeroSlide(1)" aria-label="Foto siguiente" class="absolute right-3 top-[34%] lg:top-1/2 -translate-y-1/2 z-30 w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#FFFDF9]/85 hover:bg-[#FFFDF9] text-[#231F1C] hover:text-[#B25367] shadow-md flex items-center justify-center transition-all duration-200 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus:opacity-100 active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
                 </svg>
               </button>
             </div>
 
-            <!-- Indicadores y Guía de Deslizamiento (Debajo de la foto para no taparla) -->
-            <div class="mt-4 flex items-center justify-center gap-4">
+            <!-- Indicadores y Guía de Deslizamiento (Sobre base en Mobile, debajo del marco en Desktop) -->
+            <div class="absolute bottom-8 sm:bottom-10 inset-x-0 z-30 lg:static lg:mt-4 flex items-center justify-center gap-4">
               <div class="flex items-center gap-2" role="tablist" aria-label="Seleccionar foto destacada">
-                <button type="button" id="hero-dot-0" onclick="goToHeroSlide(0)" aria-label="Ver foto 1 de 3" aria-selected="true" class="w-7 h-2 rounded-full bg-[#B25367] transition-all duration-300"></button>
-                <button type="button" id="hero-dot-1" onclick="goToHeroSlide(1)" aria-label="Ver foto 2 de 3" aria-selected="false" class="w-2 h-2 rounded-full bg-[#D8C3AE] hover:bg-[#B25367]/60 transition-all duration-300"></button>
-                <button type="button" id="hero-dot-2" onclick="goToHeroSlide(2)" aria-label="Ver foto 3 de 3" aria-selected="false" class="w-2 h-2 rounded-full bg-[#D8C3AE] hover:bg-[#B25367]/60 transition-all duration-300"></button>
+                <button type="button" id="hero-dot-0" onclick="goToHeroSlide(0)" aria-label="Ver foto 1 de 3" aria-selected="true" class="w-7 h-2 rounded-full bg-white lg:bg-[#B25367] transition-all duration-300"></button>
+                <button type="button" id="hero-dot-1" onclick="goToHeroSlide(1)" aria-label="Ver foto 2 de 3" aria-selected="false" class="w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 lg:bg-[#D8C3AE] lg:hover:bg-[#B25367]/60 transition-all duration-300"></button>
+                <button type="button" id="hero-dot-2" onclick="goToHeroSlide(2)" aria-label="Ver foto 3 de 3" aria-selected="false" class="w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 lg:bg-[#D8C3AE] lg:hover:bg-[#B25367]/60 transition-all duration-300"></button>
               </div>
-              <span id="hero-slide-counter" class="text-[11px] font-medium tracking-[0.12em] uppercase text-[#7A6B63]">
+              <span id="hero-slide-counter" class="text-[11px] font-medium tracking-[0.12em] uppercase text-[#FAF7F2]/85 lg:text-[#7A6B63]">
                 Deslizá · 1 / 3
               </span>
             </div>
@@ -1876,6 +1879,24 @@
   </a>
 
   <!-- ========================================================================= -->
+  <!-- LIGHTBOX / VISOR AMPLIADO DE IMÁGENES CON BOTÓN X PARA SALIR -->
+  <!-- ========================================================================= -->
+  <div id="image-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-8 bg-[#1A1513]/92 backdrop-blur-md">
+    <!-- Botón X Fijo en Esquina Superior Derecha -->
+    <button type="button" id="lightbox-close-btn" onclick="closeImageLightbox()" aria-label="Cerrar imagen" title="Cerrar (Esc)" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-[110] w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#FFFDF9] hover:bg-[#B25367] text-[#231F1C] hover:text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex items-center justify-center transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-white">
+      <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <!-- Contenedor de Imagen y Título -->
+    <div id="lightbox-content" class="relative max-w-4xl w-full flex flex-col items-center justify-center gap-3.5 pointer-events-none">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] max-w-full w-auto object-contain rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.5)] bg-[#FFFDF9]/5 select-none pointer-events-auto">
+      <p id="lightbox-caption" class="font-serif text-lg sm:text-2xl text-[#FFFDF9] text-center px-4 tracking-[0.01em] pointer-events-auto"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
   <!-- JAVASCRIPT: LOGIC + LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER -->
   <!-- ========================================================================= -->
   <script>
@@ -2455,8 +2476,8 @@
         const isActive = i === index;
         dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
         dot.className = isActive
-          ? 'w-7 h-2 rounded-full bg-[#B25367] transition-all duration-300'
-          : 'w-2 h-2 rounded-full bg-[#D8C3AE] hover:bg-[#B25367]/60 transition-all duration-300';
+          ? 'w-7 h-2 rounded-full bg-white lg:bg-[#B25367] transition-all duration-300'
+          : 'w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 lg:bg-[#D8C3AE] lg:hover:bg-[#B25367]/60 transition-all duration-300';
       }
       const counter = document.getElementById('hero-slide-counter');
       if (counter) {
@@ -2499,11 +2520,13 @@
 
       // Soporte drag con mouse en desktop
       let isDragging = false;
+      let dragMoved = false;
       let startX = 0;
       let startScrollLeft = 0;
 
       track.addEventListener('mousedown', (e) => {
         isDragging = true;
+        dragMoved = false;
         startX = e.pageX - track.offsetLeft;
         startScrollLeft = track.scrollLeft;
         track.style.scrollBehavior = 'auto';
@@ -2525,11 +2548,37 @@
         e.preventDefault();
         const x = e.pageX - track.offsetLeft;
         const walk = (x - startX) * 1.15;
+        if (Math.abs(walk) > 8) dragMoved = true;
         track.scrollLeft = startScrollLeft - walk;
       });
 
       track.addEventListener('mouseup', stopDrag);
       track.addEventListener('mouseleave', stopDrag);
+
+      // Distinguir swipe táctil de tap en mobile para abrir la foto solo al tocarla
+      let touchStartX = 0;
+      track.addEventListener('touchstart', (e) => {
+        dragMoved = false;
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      track.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0] && Math.abs(e.touches[0].clientX - touchStartX) > 10) {
+          dragMoved = true;
+        }
+      }, { passive: true });
+
+      // Abrir la foto activa del Hero al hacer click (sin disparar tras arrastrar)
+      track.addEventListener('click', () => {
+        if (dragMoved) {
+          dragMoved = false;
+          return;
+        }
+        const slides = track.querySelectorAll('img');
+        const activeImg = slides[currentHeroSlide];
+        if (activeImg) {
+          openImageLightbox(activeImg.currentSrc || activeImg.src, activeImg.alt);
+        }
+      });
 
       // Reajustar al redimensionar pantalla
       window.addEventListener('resize', () => {
@@ -2557,9 +2606,91 @@
       startAuto();
     }
 
+    // ---------------------------------------------------------
+    // LIGHTBOX / VISOR AMPLIADO DE IMÁGENES CON BOTÓN X
+    // ---------------------------------------------------------
+    function openImageLightbox(src, caption) {
+      const lightbox = document.getElementById('image-lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCaption = document.getElementById('lightbox-caption');
+      const lbContent = document.getElementById('lightbox-content');
+      if (!lightbox || !lbImg || !src) return;
+
+      lbImg.src = src;
+      lbImg.alt = caption || 'Creación de Mis Souvenir';
+      if (lbCaption) lbCaption.textContent = caption || '';
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (lenisInstance) lenisInstance.stop();
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && window.gsap) {
+        gsap.killTweensOf([lightbox, lbContent]);
+        gsap.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power2.out' });
+        gsap.fromTo(lbContent, { opacity: 0, scale: 0.95, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'power2.out' });
+      }
+    }
+
+    function closeImageLightbox() {
+      const lightbox = document.getElementById('image-lightbox');
+      const lbContent = document.getElementById('lightbox-content');
+      if (!lightbox || lightbox.classList.contains('hidden')) return;
+
+      const finishClose = () => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lenisInstance) lenisInstance.start();
+      };
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && window.gsap) {
+        gsap.killTweensOf([lightbox, lbContent]);
+        gsap.to(lbContent, { opacity: 0, scale: 0.96, duration: 0.18, ease: 'power2.in' });
+        gsap.to(lightbox, { opacity: 0, duration: 0.2, ease: 'power2.in', onComplete: finishClose });
+      } else {
+        finishClose();
+      }
+    }
+
+    function initImageLightbox() {
+      const lightbox = document.getElementById('image-lightbox');
+      if (!lightbox) return;
+
+      // Hacer clickeables todas las fotos del catálogo y de promos
+      const zoomableImgs = document.querySelectorAll('#catalogo .cat-item img, #promos img');
+      zoomableImgs.forEach((img) => {
+        img.classList.add('cursor-zoom-in');
+        img.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const card = img.closest('article') || img.closest('.editorial-photo')?.parentElement;
+          const heading = card ? card.querySelector('h3') : null;
+          const caption = heading ? heading.textContent.trim() : img.alt;
+          openImageLightbox(img.currentSrc || img.src, caption);
+        });
+      });
+
+      // Cerrar al clickear fuera de la imagen (sobre el fondo oscuro)
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeImageLightbox();
+        }
+      });
+
+      // Cerrar con tecla Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeImageLightbox();
+        }
+      });
+    }
+
     // Initialize Everything on DOMContentLoaded
     document.addEventListener('DOMContentLoaded', () => {
       initHeroSlider();
+      initImageLightbox();
       // 1. Minimum Date Setup
       const today = new Date();
       today.setDate(today.getDate() + 2);
@@ -2644,7 +2775,8 @@
         gsap.from('.hero-bg-img', {
           opacity: 0,
           duration: 1.0,
-          ease: 'power2.out'
+          ease: 'power2.out',
+          clearProps: 'opacity'
         });
 
         // Circular Categories Soft Reveal (once: true)
