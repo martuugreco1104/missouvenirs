@@ -207,16 +207,20 @@
       }
     }
 
-    /* Hero Editorial Bento Grid (2 cols en mobile, 4 cols proporcionadas en tablet/desktop) */
+    /* Hero Editorial Bento Grid (Solo Desktop lg+) */
     .hero-bento-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 1.45fr 0.95fr 1fr;
     }
 
-    @media (min-width: 640px) {
-      .hero-bento-grid {
-        grid-template-columns: 1fr 1.45fr 0.95fr 1fr;
-      }
+    /* Hero Mobile Swipeable Carousel Track (hidden scrollbar + native touch snap) */
+    .hero-slider-track {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+    }
+    .hero-slider-track::-webkit-scrollbar {
+      display: none;
     }
 
     /* Custom Scrollbar */
@@ -325,48 +329,48 @@
   </header>
 
   <!-- ========================================================================= -->
-  <!-- HERO EDITORIAL DE 2 COLUMNAS: TEXTO SOBRE CREMA + COLLAGE BENTO GRID -->
+  <!-- HERO EDITORIAL: 3 FOTOS DE FONDO EN MOBILE / 2 COLUMNAS + BENTO GRID EN DESKTOP -->
   <!-- ========================================================================= -->
-  <section id="hero-section" class="relative w-full bg-[#FAF7F2] pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+  <section id="hero-section" class="relative w-full bg-[#1A1513] lg:bg-[#FAF7F2] min-h-[82vh] sm:min-h-[84vh] lg:min-h-0 flex items-end lg:block pt-36 pb-20 sm:pt-40 sm:pb-24 lg:pt-16 lg:pb-24 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-        <!-- Columna Izquierda (5 cols): Tipografía Editorial y CTAs sobre fondo crema limpio -->
-        <div class="lg:col-span-5 text-center lg:text-left hero-copy space-y-4 sm:space-y-5">
-          <p class="text-[11px] sm:text-xs tracking-[0.22em] font-semibold text-[#B25367] uppercase">
+        <!-- Columna Izquierda (5 cols en Desktop / Sobre el fondo en Mobile): Tipografía Editorial y CTAs -->
+        <div class="relative z-20 lg:col-span-5 text-center lg:text-left hero-copy space-y-4 sm:space-y-5 pointer-events-none lg:pointer-events-auto pb-4 lg:pb-0">
+          <p class="text-[11px] sm:text-xs tracking-[0.22em] font-semibold text-[#F9D3DB] lg:text-[#B25367] uppercase drop-shadow-[0_1px_8px_rgba(26,21,19,0.55)] lg:drop-shadow-none">
             PASTELERÍA ARTESANAL • MONTE CASTRO, CABA
           </p>
 
-          <h1 class="text-[2.55rem] sm:text-5xl lg:text-[3.85rem] xl:text-[4.15rem] font-serif font-semibold text-[#231F1C] leading-[1.03] tracking-[-0.015em]">
+          <h1 class="text-[2.55rem] sm:text-5xl lg:text-[3.85rem] xl:text-[4.15rem] font-serif font-semibold text-[#FFFDF9] lg:text-[#231F1C] leading-[1.03] tracking-[-0.015em] drop-shadow-[0_2px_16px_rgba(26,21,19,0.5)] lg:drop-shadow-none">
             Endulzamos tus fiestas
-            <span class="italic font-medium text-[#B25367] block mt-1 text-[2.15rem] sm:text-4xl lg:text-[3.3rem] xl:text-[3.55rem]">con tortas &amp; combos souvenir</span>
+            <span class="italic font-medium text-[#F7C3CE] lg:text-[#B25367] block mt-1 text-[2.15rem] sm:text-4xl lg:text-[3.3rem] xl:text-[3.55rem]">con tortas &amp; combos souvenir</span>
           </h1>
 
-          <p class="text-sm sm:text-base text-[#4A3E39] max-w-lg mx-auto lg:mx-0 leading-relaxed">
+          <p class="text-sm sm:text-base text-[#FFFDF9]/95 lg:text-[#4A3E39] max-w-lg mx-auto lg:mx-0 leading-relaxed drop-shadow-[0_1px_10px_rgba(26,21,19,0.55)] lg:drop-shadow-none">
             Tortas personalizadas, mesas dulces completas, combos con cupcakes y ramos hechos a mano sobre pedido.
           </p>
 
-          <div class="flex flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-            <a href="#catalogo" class="inline-flex items-center justify-center gap-1.5 bg-[#B25367] hover:bg-[#963F52] text-white text-xs sm:text-sm font-medium px-6 sm:px-8 py-3.5 rounded-full shadow-soft transition-all duration-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap">
+          <div class="flex flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 pointer-events-auto">
+            <a href="#catalogo" class="inline-flex items-center justify-center gap-1.5 bg-[#D97D90] hover:bg-[#B25367] lg:bg-[#B25367] lg:hover:bg-[#963F52] text-white text-xs sm:text-sm font-medium px-6 sm:px-8 py-3.5 rounded-full shadow-soft transition-all duration-300 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap">
               <span>Explorar Catálogo →</span>
             </a>
-            <a href="#configurador" class="inline-flex items-center justify-center bg-[#FFFDF9] hover:bg-white text-[#231F1C] hover:text-[#B25367] text-xs sm:text-sm font-medium px-6 sm:px-7 py-3.5 rounded-full border border-[#E5D9CD] hover:border-[#B25367] transition-all duration-300 active:scale-95 whitespace-nowrap">
+            <a href="#configurador" class="inline-flex items-center justify-center bg-white/20 backdrop-blur-sm text-white border border-white/75 hover:bg-white hover:text-[#231F1C] lg:bg-[#FFFDF9] lg:text-[#231F1C] lg:border-[#E5D9CD] lg:hover:border-[#B25367] lg:hover:text-[#B25367] text-xs sm:text-sm font-medium px-6 sm:px-7 py-3.5 rounded-full transition-all duration-300 active:scale-95 whitespace-nowrap">
               <span>Cotizar mi Fiesta</span>
             </a>
           </div>
 
-          <p class="text-xs text-[#7A6B63] font-medium tracking-wide pt-1">
+          <p class="text-xs text-[#FFFDF9]/90 lg:text-[#7A6B63] font-medium tracking-wide pt-1 drop-shadow-[0_1px_8px_rgba(26,21,19,0.5)] lg:drop-shadow-none">
             Horneo del día &nbsp;·&nbsp; Envíos en CABA y GBA &nbsp;·&nbsp; Reserva previa
           </p>
         </div>
 
-        <!-- Columna Derecha (7 cols): Collage Bento Grid de Creaciones Reales -->
-        <div class="lg:col-span-7">
-          <div id="hero-bento" class="hero-bento-grid gap-2.5 sm:gap-3 bg-[#FAF7F2] sm:h-[460px] lg:h-[520px]">
+        <!-- SOLO EN DESKTOP (lg+): Columna Derecha (7 cols) Collage Bento Grid de Creaciones Reales -->
+        <div class="hidden lg:block lg:col-span-7">
+          <div id="hero-bento" class="hero-bento-grid gap-3 bg-[#FAF7F2] h-[520px]">
 
             <!-- Columna 1: 2 fotos apiladas -->
-            <div class="flex flex-col gap-2.5 sm:gap-3 h-full">
-              <div class="hero-bento-tile group relative flex-1 min-h-[150px] sm:min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
+            <div class="flex flex-col gap-3 h-full">
+              <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
                 <img
                   src="babyshower/Gemini_Generated_Image_18y1ik18y1ik18y1.jpeg"
                   alt="Torta Baby Shower Osito 3D Eliseo"
@@ -375,7 +379,7 @@
                   class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
-              <div class="hero-bento-tile group relative flex-1 min-h-[150px] sm:min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
+              <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
                 <img
                   src="comunion/comunion%20pack%201.jpeg"
                   alt="Torta y Cupcakes Mi Primera Comunión en crema y rosa"
@@ -387,7 +391,7 @@
             </div>
 
             <!-- Columna 2: Protagonista más ancha y alta (LCP) -->
-            <div class="hero-bento-tile group relative h-full min-h-[310px] sm:min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
+            <div class="hero-bento-tile group relative h-full min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
               <img
                 src="comunion/comunion%20pack2.jpeg"
                 alt="Mesa dulce completa de Primera Comunión rosa con torta, cupcakes, donas y cookies"
@@ -399,8 +403,8 @@
             </div>
 
             <!-- Columna 3: 3 fotos apiladas -->
-            <div class="flex flex-col gap-2.5 sm:gap-3 h-full">
-              <div class="hero-bento-tile group relative flex-1 min-h-[108px] sm:min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
+            <div class="flex flex-col gap-3 h-full">
+              <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
                 <img
                   src="comunion/comunion+.jpeg"
                   alt="Mesa Integral de Comunión Benja con torta y cupcakes"
@@ -409,7 +413,7 @@
                   class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
-              <div class="hero-bento-tile group relative flex-1 min-h-[108px] sm:min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
+              <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
                 <img
                   src="futbol%20tortas/velez.jpeg"
                   alt="Torta Vélez Sarsfield con Cupcake Souvenir en bolsita cristal"
@@ -418,7 +422,7 @@
                   class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
-              <div class="hero-bento-tile group relative flex-1 min-h-[108px] sm:min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
+              <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
                 <img
                   src="mesadulce/mesadulce3.jpeg"
                   alt="Cuadrados artesanales de Chocotorta con dulce de leche"
@@ -430,8 +434,8 @@
             </div>
 
             <!-- Columna 4: 2 fotos apiladas -->
-            <div class="flex flex-col gap-2.5 sm:gap-3 h-full">
-              <div class="hero-bento-tile group relative flex-1 min-h-[168px] sm:min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
+            <div class="flex flex-col gap-3 h-full">
+              <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
                 <img
                   src="comunion/comunion%202.jpeg"
                   alt="Torta de Comunión con rosario en perlas y rosetones rosas"
@@ -440,7 +444,7 @@
                   class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
-              <div class="hero-bento-tile group relative flex-1 min-h-[168px] sm:min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
+              <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
                 <img
                   src="mesadulce/mesadulce4.jpeg"
                   alt="Cuadrados de Brownie con dulce de leche y merengue italiano"
@@ -451,6 +455,61 @@
               </div>
             </div>
 
+          </div>
+        </div>
+
+        <!-- SOLO EN MOBILE (< lg): Fondo Full-Bleed Deslizable con 3 Fotos -->
+        <div class="lg:hidden absolute inset-0">
+          <div id="hero-carousel" class="w-full h-full" role="region" aria-roledescription="carousel" aria-label="Galería destacada de Mis Souvenir">
+            <div class="relative w-full h-full overflow-hidden bg-[#231F1C] group">
+              
+              <!-- Track Deslizable Horizontal (Swipe táctil) -->
+              <div id="hero-slider-track" class="hero-slider-track flex w-full h-full overflow-x-auto snap-x snap-mandatory select-none cursor-grab active:cursor-grabbing">
+                <!-- Foto 1 (LCP prioridad alta en mobile) -->
+                <div class="w-full h-full shrink-0 snap-center">
+                  <img src="comunion/comunion%20pack2.jpeg" alt="Mesa dulce de Primera Comunión con torta artesanal, cupcakes, mini donas y galletitas de Mis Souvenir" fetchpriority="high" decoding="async" draggable="false" class="w-full h-full object-cover object-center pointer-events-none">
+                </div>
+                <!-- Foto 2 -->
+                <div class="w-full h-full shrink-0 snap-center">
+                  <img src="tortas%20personajes/hotweels.jpeg" alt="Promo Torta Temática Hot Wheels con Cupcakes Souvenir personalizados de Mis Souvenir" loading="lazy" decoding="async" draggable="false" class="w-full h-full object-cover object-center pointer-events-none">
+                </div>
+                <!-- Foto 3 -->
+                <div class="w-full h-full shrink-0 snap-center">
+                  <img src="mesadulce/mesadulce1.jpeg" alt="Mesa dulce artesanal con cuadrados de brownie, merengue y tartitas de frutillas de Mis Souvenir" loading="lazy" decoding="async" draggable="false" class="w-full h-full object-cover object-center pointer-events-none">
+                </div>
+              </div>
+
+              <!-- Velo Editorial Cálido SOLO en Mobile para Contraste de Texto sin Ocultar la Torta -->
+              <div
+                class="absolute inset-0 z-[5] pointer-events-none"
+                style="background: linear-gradient(to top, rgba(26, 21, 19, 0.90) 0%, rgba(26, 21, 19, 0.72) 48%, rgba(26, 21, 19, 0.12) 100%);"
+                aria-hidden="true"
+              ></div>
+
+              <!-- Controles Laterales Discretos -->
+              <button type="button" id="hero-prev-btn" onclick="event.stopPropagation(); stepHeroSlide(-1)" aria-label="Foto anterior" class="absolute left-3 top-[34%] -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#FFFDF9]/85 hover:bg-[#FFFDF9] text-[#231F1C] hover:text-[#B25367] shadow-md flex items-center justify-center transition-all duration-200 opacity-90 focus:opacity-100 active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+                </svg>
+              </button>
+              <button type="button" id="hero-next-btn" onclick="event.stopPropagation(); stepHeroSlide(1)" aria-label="Foto siguiente" class="absolute right-3 top-[34%] -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#FFFDF9]/85 hover:bg-[#FFFDF9] text-[#231F1C] hover:text-[#B25367] shadow-md flex items-center justify-center transition-all duration-200 opacity-90 focus:opacity-100 active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Indicadores y Guía de Deslizamiento en Mobile -->
+            <div class="absolute bottom-8 sm:bottom-10 inset-x-0 z-30 flex items-center justify-center gap-4">
+              <div class="flex items-center gap-2" role="tablist" aria-label="Seleccionar foto destacada">
+                <button type="button" id="hero-dot-0" onclick="event.stopPropagation(); goToHeroSlide(0)" aria-label="Ver foto 1 de 3" aria-selected="true" class="w-7 h-2 rounded-full bg-white transition-all duration-300"></button>
+                <button type="button" id="hero-dot-1" onclick="event.stopPropagation(); goToHeroSlide(1)" aria-label="Ver foto 2 de 3" aria-selected="false" class="w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+                <button type="button" id="hero-dot-2" onclick="event.stopPropagation(); goToHeroSlide(2)" aria-label="Ver foto 3 de 3" aria-selected="false" class="w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300"></button>
+              </div>
+              <span id="hero-slide-counter" class="text-[11px] font-medium tracking-[0.12em] uppercase text-[#FAF7F2]/85">
+                Deslizá · 1 / 3
+              </span>
+            </div>
           </div>
         </div>
 
@@ -2946,6 +3005,122 @@
     }
 
     // =========================================================================
+    // HERO MOBILE: CARRUSEL DE 3 FOTOS DESLIZABLES DE FONDO
+    // =========================================================================
+    const HERO_SLIDE_COUNT = 3;
+    const HERO_SLIDE_META = [
+      { title: 'Pack Mesa Comunión Rosa', quoteName: 'Promo Pack Mesa Completa Comunión Rosa', type: 'product', price: null, has360: false },
+      { title: 'Combo Hot Wheels', quoteName: 'Combo Hot Wheels Torta + Cupcakes', type: 'product', price: null, has360: false },
+      { title: 'Box Brownie & Frutillas', quoteName: 'Mesa Dulce Box Brownie y Frutillas', type: 'product', price: null, has360: false }
+    ];
+    let currentHeroSlide = 0;
+    let heroAutoTimer = null;
+
+    function updateHeroIndicators(index) {
+      currentHeroSlide = index;
+      for (let i = 0; i < HERO_SLIDE_COUNT; i++) {
+        const dot = document.getElementById(`hero-dot-${i}`);
+        if (!dot) continue;
+        const isActive = i === index;
+        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        dot.className = isActive
+          ? 'w-7 h-2 rounded-full bg-white transition-all duration-300'
+          : 'w-2 h-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300';
+      }
+      const counter = document.getElementById('hero-slide-counter');
+      if (counter) {
+        counter.textContent = `Deslizá · ${index + 1} / ${HERO_SLIDE_COUNT}`;
+      }
+    }
+
+    function goToHeroSlide(index) {
+      const track = document.getElementById('hero-slider-track');
+      if (!track) return;
+      const targetIndex = (index + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT;
+      track.scrollTo({
+        left: targetIndex * track.clientWidth,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+      updateHeroIndicators(targetIndex);
+    }
+
+    function stepHeroSlide(delta) {
+      goToHeroSlide(currentHeroSlide + delta);
+    }
+
+    function initHeroSlider() {
+      const track = document.getElementById('hero-slider-track');
+      const carousel = document.getElementById('hero-carousel');
+      if (!track || !carousel) return;
+
+      let scrollRaf = null;
+      track.addEventListener('scroll', () => {
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+        scrollRaf = requestAnimationFrame(() => {
+          const width = track.clientWidth || 1;
+          const idx = Math.max(0, Math.min(HERO_SLIDE_COUNT - 1, Math.round(track.scrollLeft / width)));
+          if (idx !== currentHeroSlide) {
+            updateHeroIndicators(idx);
+          }
+        });
+      }, { passive: true });
+
+      let dragMoved = false;
+      let touchStartX = 0;
+      track.addEventListener('touchstart', (e) => {
+        dragMoved = false;
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      track.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0] && Math.abs(e.touches[0].clientX - touchStartX) > 10) {
+          dragMoved = true;
+        }
+      }, { passive: true });
+
+      track.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        if (dragMoved) {
+          dragMoved = false;
+          return;
+        }
+        e.stopPropagation();
+        const imgs = Array.from(track.querySelectorAll('img'));
+        const gallery = imgs.map((im, i) => ({
+          src: im.currentSrc || im.src,
+          caption: (HERO_SLIDE_META[i] && HERO_SLIDE_META[i].title) || im.alt,
+          quoteName: (HERO_SLIDE_META[i] && HERO_SLIDE_META[i].quoteName) || im.alt,
+          type: (HERO_SLIDE_META[i] && HERO_SLIDE_META[i].type) || 'product',
+          price: (HERO_SLIDE_META[i] && HERO_SLIDE_META[i].price) || null,
+          has360: Boolean(HERO_SLIDE_META[i] && HERO_SLIDE_META[i].has360)
+        }));
+        openLightboxGallery(gallery, currentHeroSlide);
+      });
+
+      window.addEventListener('resize', () => {
+        if (track.clientWidth > 0) {
+          track.scrollTo({ left: currentHeroSlide * track.clientWidth, behavior: 'auto' });
+        }
+      });
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const startAuto = () => {
+        if (prefersReducedMotion) return;
+        clearInterval(heroAutoTimer);
+        heroAutoTimer = setInterval(() => {
+          if (track.clientWidth > 0) {
+            goToHeroSlide(currentHeroSlide + 1);
+          }
+        }, 5500);
+      };
+      const pauseAuto = () => clearInterval(heroAutoTimer);
+
+      carousel.addEventListener('touchstart', pauseAuto, { passive: true });
+      carousel.addEventListener('touchend', startAuto, { passive: true });
+
+      startAuto();
+    }
+
+    // =========================================================================
     // LIGHTBOX AVANZADO (GALERÍA < >, SWIPE, TECLADO, COTIZAR Y READY 360°)
     // =========================================================================
     let lightboxGallery = [];
@@ -3193,6 +3368,7 @@
         window.addEventListener('scroll', updateFloatingWaVisibility, { passive: true });
       }
 
+      initHeroSlider();
       initImageLightbox();
 
       // 1. Fecha mínima y configurador inicial
