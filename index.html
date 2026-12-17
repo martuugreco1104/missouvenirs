@@ -375,8 +375,7 @@
                   src="babyshower/Gemini_Generated_Image_18y1ik18y1ik18y1.jpeg"
                   alt="Torta Baby Shower Osito 3D Eliseo"
                   decoding="async"
-                  onclick="openHeroBentoLightbox(0)"
-                  class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
               <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
@@ -384,8 +383,7 @@
                   src="comunion/comunion%20pack%201.jpeg"
                   alt="Torta y Cupcakes Mi Primera Comunión en crema y rosa"
                   decoding="async"
-                  onclick="openHeroBentoLightbox(1)"
-                  class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
             </div>
@@ -397,8 +395,7 @@
                 alt="Mesa dulce completa de Primera Comunión rosa con torta, cupcakes, donas y cookies"
                 fetchpriority="high"
                 decoding="async"
-                onclick="openHeroBentoLightbox(2)"
-                class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               >
             </div>
 
@@ -409,8 +406,7 @@
                   src="comunion/comunion+.jpeg"
                   alt="Mesa Integral de Comunión Benja con torta y cupcakes"
                   decoding="async"
-                  onclick="openHeroBentoLightbox(3)"
-                  class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
               <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
@@ -418,8 +414,7 @@
                   src="futbol%20tortas/velez.jpeg"
                   alt="Torta Vélez Sarsfield con Cupcake Souvenir en bolsita cristal"
                   decoding="async"
-                  onclick="openHeroBentoLightbox(4)"
-                  class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
               <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
@@ -427,8 +422,7 @@
                   src="mesadulce/mesadulce3.jpeg"
                   alt="Cuadrados artesanales de Chocotorta con dulce de leche"
                   decoding="async"
-                  onclick="openHeroBentoLightbox(5)"
-                  class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
             </div>
@@ -440,8 +434,7 @@
                   src="comunion/comunion%202.jpeg"
                   alt="Torta de Comunión con rosario en perlas y rosetones rosas"
                   decoding="async"
-                  onclick="openHeroBentoLightbox(6)"
-                  class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
               <div class="hero-bento-tile group relative flex-1 min-h-0 rounded-2xl overflow-hidden bg-[#F3ECE4] shadow-photo">
@@ -449,8 +442,7 @@
                   src="mesadulce/mesadulce4.jpeg"
                   alt="Cuadrados de Brownie con dulce de leche y merengue italiano"
                   decoding="async"
-                  onclick="openHeroBentoLightbox(7)"
-                  class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 >
               </div>
             </div>
@@ -2931,88 +2923,9 @@
     }
 
     // =========================================================================
-    // HERO BENTO GRID: GALERÍA EN LIGHTBOX AL CLICKEAR CADA FOTO
-    // =========================================================================
-    const HERO_BENTO_ITEMS = [
-      {
-        src: 'babyshower/Gemini_Generated_Image_18y1ik18y1ik18y1.jpeg',
-        caption: 'Baby Shower Osito 3D',
-        quoteName: 'Torta Baby Shower con Osito 3D',
-        type: 'product',
-        price: null,
-        has360: false
-      },
-      {
-        src: 'comunion/comunion%20pack%201.jpeg',
-        caption: 'Torta & Cupcakes Comunión',
-        quoteName: 'Promo Torta y Cupcakes Mi Primera Comunión',
-        type: 'product',
-        price: null,
-        has360: false
-      },
-      {
-        src: 'comunion/comunion%20pack2.jpeg',
-        caption: 'Pack Mesa Comunión Rosa',
-        quoteName: 'Promo Pack Mesa Completa Comunión Rosa',
-        type: 'product',
-        price: null,
-        has360: false
-      },
-      {
-        src: 'comunion/comunion+.jpeg',
-        caption: 'Mesa Integral Comunión',
-        quoteName: 'Mesa Dulce Completa Comunión Benja',
-        type: 'product',
-        price: null,
-        has360: false
-      },
-      {
-        src: 'futbol%20tortas/velez.jpeg',
-        caption: 'Torta Vélez + Cupcake',
-        quoteName: 'Promo Torta de Vélez Sarsfield + Cupcakes Souvenir',
-        type: 'product',
-        price: null,
-        has360: false
-      },
-      {
-        src: 'mesadulce/mesadulce3.jpeg',
-        caption: 'Cuadrados de Chocotorta',
-        quoteName: 'Mesa Dulce Cuadrados de Chocotorta',
-        type: 'product',
-        price: null,
-        has360: false
-      },
-      {
-        src: 'comunion/comunion%202.jpeg',
-        caption: 'Comunión Rosario de Perlas',
-        quoteName: 'Torta Comunión Rosa con Rosario en Perlas',
-        type: 'product',
-        price: null,
-        has360: false
-      },
-      {
-        src: 'mesadulce/mesadulce4.jpeg',
-        caption: 'Brownie & Merengue',
-        quoteName: 'Mesa Dulce Cuadrados de Brownie y Merengue',
-        type: 'product',
-        price: null,
-        has360: false
-      }
-    ];
-
-    function openHeroBentoLightbox(index) {
-      openLightboxGallery(HERO_BENTO_ITEMS, index);
-    }
-
-    // =========================================================================
-    // HERO MOBILE: CARRUSEL DE 3 FOTOS DESLIZABLES DE FONDO
+    // HERO MOBILE: CARRUSEL DE 3 FOTOS DESLIZABLES DE FONDO (NO CLICKEABLES)
     // =========================================================================
     const HERO_SLIDE_COUNT = 3;
-    const HERO_SLIDE_META = [
-      { title: 'Pack Mesa Comunión Rosa', quoteName: 'Promo Pack Mesa Completa Comunión Rosa', type: 'product', price: null, has360: false },
-      { title: 'Combo Hot Wheels', quoteName: 'Combo Hot Wheels Torta + Cupcakes', type: 'product', price: null, has360: false },
-      { title: 'Box Brownie & Frutillas', quoteName: 'Mesa Dulce Box Brownie y Frutillas', type: 'product', price: null, has360: false }
-    ];
     let currentHeroSlide = 0;
     let heroAutoTimer = null;
 
@@ -3064,37 +2977,6 @@
           }
         });
       }, { passive: true });
-
-      let dragMoved = false;
-      let touchStartX = 0;
-      track.addEventListener('touchstart', (e) => {
-        dragMoved = false;
-        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
-      }, { passive: true });
-      track.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0] && Math.abs(e.touches[0].clientX - touchStartX) > 10) {
-          dragMoved = true;
-        }
-      }, { passive: true });
-
-      track.addEventListener('click', (e) => {
-        if (e.target.closest('button')) return;
-        if (dragMoved) {
-          dragMoved = false;
-          return;
-        }
-        e.stopPropagation();
-        const imgs = Array.from(track.querySelectorAll('img'));
-        const gallery = imgs.map((im, i) => ({
-          src: im.currentSrc || im.src,
-          caption: (HERO_SLIDE_META[i] && HERO_SLIDE_META[i].title) || im.alt,
-          quoteName: (HERO_SLIDE_META[i] && HERO_SLIDE_META[i].quoteName) || im.alt,
-          type: (HERO_SLIDE_META[i] && HERO_SLIDE_META[i].type) || 'product',
-          price: (HERO_SLIDE_META[i] && HERO_SLIDE_META[i].price) || null,
-          has360: Boolean(HERO_SLIDE_META[i] && HERO_SLIDE_META[i].has360)
-        }));
-        openLightboxGallery(gallery, currentHeroSlide);
-      });
 
       window.addEventListener('resize', () => {
         if (track.clientWidth > 0) {
